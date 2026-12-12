@@ -1,0 +1,33 @@
+<section class="rd-mo" id="mao-de-obra" aria-labelledby="rd-mo-t">
+  <style>
+    .rd-mo { position: relative; color: var(--rd-sobre-conves); padding: var(--rd-espaco-xl) 0; scroll-margin-top: 76px; }
+    .rd-mo__g { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.2fr); gap: clamp(32px, 5vw, 80px); }
+    .rd-mo h2 { margin: 0; font-size: clamp(2.6rem, 5vw, 4.4rem); color: var(--rd-branco); }
+    .rd-mo__g > div > p { margin: 20px 0 28px; color: var(--rd-sobre-conves-2); max-width: 48ch; font-size: 1.08rem; }
+    .rd-mo__foto { margin-top: 8px; border: 3px solid var(--rd-amarelo); }
+    .rd-mo__foto img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+    .rd-mo__lista { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 32px; border-top: 2px solid var(--rd-amarelo); }
+    .rd-mo__lista li { break-inside: avoid; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 14px 0; border-bottom: 1px solid rgba(244,243,238,.14); font-family: var(--rd-fonte-rotulo); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; font-size: 1.12rem; color: var(--rd-branco); }
+    .rd-mo__lista small { font-family: var(--rd-fonte-corpo); font-weight: 400; text-transform: none; letter-spacing: 0; font-size: .86rem; color: var(--rd-sobre-conves-2); text-align: right; }
+    .rd-mo__nota { margin-top: 24px; color: var(--rd-sobre-conves-2); }
+    @media (max-width: 960px) { .rd-mo__g { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) { .rd-mo__lista { columns: 1; } }
+  </style>
+  <div class="rd-caixa rd-mo__g">
+    <div>
+      <h2 class="rd-stencil" id="rd-mo-t" data-rd-in>Mão de obra qualificada</h2>
+      <p data-rd-in>Pessoal para plataformas, estaleiros e obras em terra. Diga-nos a função, o número de pessoas, o local e a duração, e apresentamos a proposta.</p>
+      <a class="rd-btn rd-btn--whats" href="https://wa.me/244947018275?text=Ol%C3%A1%20JPOBA%2C%20preciso%20de%20m%C3%A3o%20de%20obra%3A%20" target="_blank" rel="noopener" data-rd-in>{{ICON whats}}Pedir equipa</a>
+      <div class="rd-mo__foto" data-rd-in><img src="assets/img/equipa-offshore.webp" alt="Equipa de riggers em fato laranja numa plataforma" width="1600" height="900" loading="lazy"></div>
+    </div>
+    <div data-rd-in>
+      <ul class="rd-mo__lista">
+        <li>Eletricistas</li><li>Mecânicos</li><li>Instrumentistas</li><li>Operadores de grua</li>
+        <li>Banksmen <small>sinaleiros</small></li><li>Riggers</li><li>Roughnecks <small>sonda</small></li><li>Soldadores</li>
+        <li>Serralheiros</li><li>Técnicos de tubagem</li><li>Pintores</li><li>Andaimistas</li>
+        <li>Decapadores</li><li>Técnicos de HSE</li><li>Pedreiros</li>
+      </ul>
+      <p class="rd-mo__nota">Outras funções técnicas sob pedido.</p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,85 @@
+{
+  "gerado": "2026-12-12T09:11:47.852Z",
+  "global": [
+    "src/tokens.css",
+    "src/base.css",
+    "src/main.js",
+    "src/partials/header.html",
+    "src/partials/footer.html",
+    "site/assets/js/produtos.js"
+  ],
+  "paginas": [
+    {
+      "pagina": "index",
+      "ficheiro": "index.html",
+      "titulo": "JPOBA · EPI, materiais e equipas para obras em terra e no mar",
+      "ordem": [
+        {
+          "arquivo": "src/sections/index/01-conves.html",
+          "tipo": "estatica"
+        },
+        {
+          "arquivo": "src/sections/index/02-fornecimento.html",
+          "tipo": "estatica"
+        },
+        {
+          "arquivo": "src/sections/index/03-servicos.html",
+          "tipo": "estatica"
+        },
+        {
+          "arquivo": "src/sections/index/04-clientes.html",
+          "tipo": "estatica"
+        },
+        {
+          "arquivo": "src/sections/index/05-marcas.html",
+          "tipo": "estatica"
+        },
+        {
+          "arquivo": "src/sections/index/06-contacto.html",
+          "tipo": "estatica"
+        }
+      ]
+    },
+    {
+      "pagina": "catalogo",
+      "ficheiro": "catalogo.html",
+      "titulo": "Catálogo de EPI e materiais · JPOBA",
+      "ordem": [
+        {
+          "arquivo": "src/sections/catalogo/01-catalogo.html",
+          "tipo": "estatica"
+        }
+      ]
+    },
+    {
+      "pagina": "servicos",
+      "ficheiro": "servicos.html",
+      "titulo": "Serviços e mão de obra qualificada · JPOBA",
+      "ordem": [
+        {
+          "arquivo": "src/sections/servicos/01-servicos.html",
+          "tipo": "estatica"
+        },
+        {
+          "arquivo": "src/sections/servicos/02-mao-de-obra.html",
+          "tipo": "estatica"
+        }
+      ]
+    },
+    {
+      "pagina": "empresa",
+      "ficheiro": "empresa.html",
+      "titulo": "Sobre a JPOBA e contacto",
+      "ordem": [
+        {
+          "arquivo": "src/sections/empresa/01-empresa.html",
+          "tipo": "estatica"
+        },
+        {
+          "arquivo": "src/sections/empresa/02-contacto.html",
+          "tipo": "estatica"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+<section class="rd-emp" aria-labelledby="rd-emp-t">
+  <style>
+    .rd-emp { color: var(--rd-sobre-conves); }
+    .rd-emp__cab { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: center; padding: clamp(48px, 7vw, 96px) 0; }
+    .rd-emp h1 { margin: 0; font-size: clamp(3rem, 6.6vw, 5.6rem); color: var(--rd-branco); }
+    .rd-emp__cab p { margin: 22px 0 0; color: var(--rd-sobre-conves-2); font-size: 1.12rem; max-width: 56ch; }
+    .rd-emp__cab img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 3px solid var(--rd-amarelo); }
+    .rd-emp__mvv { background: var(--rd-papel); color: var(--rd-tinta); padding: var(--rd-espaco-xl) 0; }
+    .rd-emp__mvv-g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--rd-tinta); }
+    .rd-emp__mvv-g > div { padding: 28px 28px 8px 0; }
+    .rd-emp__mvv-g > div + div { padding-left: 28px; border-left: 1px solid var(--rd-linha); }
+    .rd-emp__mvv h2 { margin: 0 0 12px; font-size: 2.2rem; }
+    .rd-emp__mvv p { margin: 0; color: var(--rd-tinta-2); }
+    .rd-emp__sect { margin-top: 56px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .rd-emp__sect span { padding: 10px 16px; border: 2px solid var(--rd-tinta); font-family: var(--rd-fonte-rotulo); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+    @media (max-width: 860px) { .rd-emp__cab, .rd-emp__mvv-g { grid-template-columns: 1fr; } .rd-emp__mvv-g > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--rd-linha); } }
+  </style>
+  <div class="rd-caixa rd-emp__cab">
+    <div>
+      <h1 class="rd-stencil" id="rd-emp-t" data-rd-in>Uma empresa angolana, de Luanda para as obras do país</h1>
+      <p data-rd-in>A JPOBA – Prestação de Serviços &amp; Comércio, Lda. fornece equipamento industrial e EPI e presta serviços técnicos aos sectores petrolífero, industrial, marítimo e da construção civil. Trabalhamos a partir do Cazenga, em Luanda, com entrega onde a obra estiver.</p>
+    </div>
+    <img src="assets/img/obra-por-do-sol.webp" alt="Trabalhadores numa obra ao fim da tarde" width="1600" height="1000" data-rd-in>
+  </div>
+  <div class="rd-emp__mvv">
+    <div class="rd-caixa">
+      <div class="rd-emp__mvv-g">
+        <div data-rd-in><h2 class="rd-stencil">Missão</h2><p>Pôr no terreno o material certo e as pessoas certas, no prazo combinado, para que a obra do cliente não pare.</p></div>
+        <div data-rd-in><h2 class="rd-stencil">Visão</h2><p>Ser o fornecedor a quem as equipas de compras e de HSE ligam primeiro, em terra e no mar.</p></div>
+        <div data-rd-in><h2 class="rd-stencil">Valores</h2><p>Segurança antes de tudo, preço claro desde a primeira mensagem, e cumprir o que foi prometido.</p></div>
+      </div>
+      <div class="rd-emp__sect" aria-label="Sectores" data-rd-in><span>Petróleo e gás</span><span>Indústria</span><span>Marítimo</span><span>Construção civil</span><span>Sector público</span></div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,24 @@
+<section class="rd-forn" aria-labelledby="rd-forn-t">
+  <style>
+    .rd-forn { background: var(--rd-antepara); color: var(--rd-tinta); padding: var(--rd-espaco-xl) 0; }
+    .rd-forn__topo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: end; margin-bottom: 48px; }
+    .rd-forn h2 { margin: 0; font-size: clamp(2.6rem, 5.4vw, 4.6rem); }
+    .rd-forn__topo p { margin: 0; font-size: 1.1rem; color: var(--rd-tinta-2); max-width: 52ch; }
+    .rd-forn__topo a { color: var(--rd-tinta); font-weight: 600; }
+    .rd-forn__grelha { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; background: var(--rd-linha); border: 2px solid var(--rd-linha); }
+    .rd-forn__mais { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; justify-content: space-between; margin-top: 28px; }
+    .rd-forn__mais p { margin: 0; color: var(--rd-tinta-2); }
+    @media (max-width: 1000px) { .rd-forn__grelha { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rd-forn__topo { grid-template-columns: 1fr; } }
+  </style>
+  <div class="rd-caixa">
+    <div class="rd-forn__topo">
+      <h2 class="rd-stencil" id="rd-forn-t" data-rd-in>Preço à vista, quantidade à sua medida</h2>
+      <p data-rd-in>Os artigos que mais saem para obras e plataformas. Defina a quantidade, junte à cotação e continue a escolher. No fim, a lista vai inteira numa só mensagem. Para tamanhos de botas e fatos, escreva-os nas observações.</p>
+    </div>
+    <div class="rd-forn__grelha rd-prods">{{DESTAQUES}}</div>
+    <div class="rd-forn__mais">
+      <p>80 artigos em 7 categorias. Se não encontrar o que procura, pergunte: fornecemos por encomenda.</p>
+      <a class="rd-btn rd-btn--escuro" href="catalogo.html">Abrir o catálogo completo {{ICON seta}}</a>
+    </div>
+  </div>
+</section>

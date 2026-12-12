@@ -1,0 +1,42 @@
+<section class="rd-clientes" aria-labelledby="rd-clientes-t">
+  <style>
+    .rd-clientes { background: var(--rd-antepara); color: var(--rd-tinta); padding: clamp(56px, 7vw, 96px) 0; border-top: 6px solid var(--rd-amarelo); }
+    .rd-clientes__topo { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 48px; margin-bottom: clamp(28px, 4vw, 44px); }
+    .rd-clientes h2 { margin: 0; font-size: clamp(2.2rem, 4vw, 3.4rem); }
+    .rd-clientes__topo p { margin: 0; color: var(--rd-tinta-2); max-width: 52ch; }
+    .rd-clientes__g { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(96px, 11vw, 160px); gap: 2px; background: var(--rd-tinta); border: 2px solid var(--rd-tinta); }
+    .rd-clientes__g li { min-width: 0; display: grid; place-items: center; padding: 14px 10%; background: #fff; }
+    .rd-clientes__g img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+    .rd-clientes__g .rd-clientes__cta { padding: 0; background: var(--rd-conves); }
+    .rd-clientes__cta a { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 0 clamp(16px, 2.4vw, 28px); color: var(--rd-branco); text-decoration: none; transition: background-color .2s; }
+    .rd-clientes__cta b { font-family: var(--rd-fonte-rotulo); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; font-size: clamp(1.05rem, 1.6vw, 1.3rem); line-height: 1.1; }
+    .rd-clientes__cta span { display: inline-flex; align-items: center; gap: 8px; color: var(--rd-amarelo); font-weight: 600; font-size: .95rem; }
+    .rd-clientes__cta svg { width: 18px; height: 18px; transition: transform .2s var(--rd-ease); }
+    .rd-clientes__cta a:hover { background: var(--rd-marinho); }
+    .rd-clientes__cta a:hover svg { transform: translateX(4px); }
+    .rd-clientes__cta a:focus-visible { outline: 3px solid var(--rd-amarelo); outline-offset: -5px; }
+    @media (max-width: 760px) {
+      .rd-clientes__g { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .rd-clientes__cta a { padding: 0 12px; gap: 4px; }
+      .rd-clientes__cta b { font-size: .98rem; }
+      .rd-clientes__cta span { font-size: .84rem; gap: 6px; }
+      .rd-clientes__cta svg { width: 14px; height: 14px; flex: none; }
+    }
+  </style>
+  <div class="rd-caixa">
+    <div class="rd-clientes__topo" data-rd-in>
+      <h2 class="rd-stencil" id="rd-clientes-t">Nossos clientes</h2>
+      <p>Empresas do petróleo, do gás e da construção que já trabalham com a JPOBA.</p>
+    </div>
+    <ul class="rd-clientes__g" data-rd-in>
+      <li><img src="assets/img/clientes/schlumberger.webp" alt="Schlumberger" width="480" height="240" loading="lazy"></li>
+      <li><img src="assets/img/clientes/dietsmann.webp" alt="Dietsmann" width="200" height="80" loading="lazy"></li>
+      <li><img src="assets/img/clientes/interoil.webp" alt="InterOil" width="480" height="240" loading="lazy"></li>
+      <li><img src="assets/img/clientes/oec.webp" alt="OEC, Odebrecht Engenharia e Construção" width="480" height="240" loading="lazy"></li>
+      <li><img src="assets/img/clientes/stapem-offshore.webp" alt="Stapem Offshore" width="480" height="240" loading="lazy"></li>
+      <li><img src="assets/img/clientes/petrowork.webp" alt="Petrowork Solution" width="480" height="240" loading="lazy"></li>
+      <li><img src="assets/img/clientes/bg-universo.webp" alt="BG Universo Oil &amp; Gás" width="480" height="240" loading="lazy"></li>
+      <li class="rd-clientes__cta"><a href="catalogo.html"><b>A sua empresa a seguir</b><span>Montar uma cotação {{ICON seta}}</span></a></li>
+    </ul>
+  </div>
+</section>

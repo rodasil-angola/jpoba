@@ -1,0 +1,51 @@
+<!-- PROVISÓRIO · barra de teste de fontes para o cliente. Apagar este bloco (e as fontes B/C no head e em tokens.css) depois da escolha. -->
+<div class="rd-fontes" role="group" aria-label="Teste de fontes">
+  <style>
+    .rd-fontes { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px 14px; padding: 8px var(--rd-margem); background: var(--rd-amarelo); color: var(--rd-conves); font: 600 .9rem/1.2 "Segoe UI", Roboto, Arial, sans-serif; }
+    .rd-fontes p { margin: 0; }
+    .rd-fontes__opcoes { display: flex; gap: 4px; }
+    .rd-fontes button { display: flex; align-items: baseline; gap: 6px; min-height: 34px; padding: 4px 12px; border: 2px solid var(--rd-conves); border-radius: var(--rd-raio); background: transparent; color: var(--rd-conves); font: inherit; cursor: pointer; }
+    .rd-fontes button b { font-size: 1.05rem; }
+    .rd-fontes button span { font-weight: 500; }
+    .rd-fontes button[aria-pressed="true"] { background: var(--rd-conves); color: var(--rd-amarelo); }
+    .rd-fontes button:focus-visible { outline: 3px solid var(--rd-conves); outline-offset: 2px; }
+    @media (max-width: 560px) { .rd-fontes button span { display: none; } .rd-fontes p { width: 100%; text-align: center; } }
+  </style>
+  <p>Versão de teste · escolha a fonte:</p>
+  <div class="rd-fontes__opcoes">
+    <button type="button" data-rd-fonte-op="a"><b>A</b><span>Big Shoulders + Barlow</span></button>
+    <button type="button" data-rd-fonte-op="b"><b>B</b><span>Saira</span></button>
+    <button type="button" data-rd-fonte-op="c"><b>C</b><span>Chakra Petch + Plex</span></button>
+  </div>
+  <script>
+    (function () {
+      var raiz = document.documentElement, bts = document.querySelectorAll("[data-rd-fonte-op]");
+      function marcar() { var f = raiz.getAttribute("data-rd-fonte") || "a"; bts.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-rd-fonte-op") === f ? "true" : "false"); }); }
+      bts.forEach(function (b) {
+        b.addEventListener("click", function () {
+          var f = b.getAttribute("data-rd-fonte-op");
+          if (f === "a") raiz.removeAttribute("data-rd-fonte"); else raiz.setAttribute("data-rd-fonte", f);
+          try { localStorage.setItem("jpoba-fonte", f); } catch (e) {}
+          var u = new URL(location.href); u.searchParams.set("fonte", f); history.replaceState(null, "", u);
+          marcar();
+        });
+      });
+      marcar();
+    })();
+  </script>
+</div>
+<header class="rd-topo" data-rd-topo>
+  <div class="rd-caixa rd-topo__barra">
+    <a class="rd-topo__logo" href="index.html" aria-label="JPOBA, página inicial"><img src="assets/img/logo-branco.webp" alt="JPOBA Prestação de Serviços &amp; Comércio" width="560" height="294"></a>
+    <button class="rd-topo__menu" type="button" aria-expanded="false" aria-controls="rd-nav" data-rd-menu><span></span><span></span><span></span><span class="rd-vh">Menu</span></button>
+    <nav class="rd-topo__nav" id="rd-nav" aria-label="Principal">
+      <a data-page="catalogo" href="catalogo.html">Catálogo</a>
+      <a data-page="servicos" href="servicos.html">Serviços</a>
+      <a data-page="empresa" href="empresa.html">Empresa</a>
+      <a data-page="contacto" href="empresa.html#contacto">Contacto</a>
+    </nav>
+    <div class="rd-topo__acoes">
+      <a class="rd-btn rd-btn--whats rd-topo__whats" href="https://wa.me/244947018275" target="_blank" rel="noopener">{{ICON whats}}<span>WhatsApp</span></a>
+    </div>
+  </div>
+</header>

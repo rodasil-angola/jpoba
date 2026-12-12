@@ -1,0 +1,56 @@
+<section class="rd-catalogo" data-rd-catalogo aria-labelledby="rd-catalogo-t">
+  <style>
+    .rd-catalogo { background: var(--rd-antepara); color: var(--rd-tinta); padding-bottom: var(--rd-espaco-xl); }
+    .rd-catalogo__cab { background: var(--rd-conves); color: var(--rd-sobre-conves); padding: clamp(40px, 6vw, 72px) 0 0; }
+    .rd-catalogo__linha { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 460px); gap: 28px 56px; align-items: end; padding-bottom: 32px; }
+    .rd-catalogo h1 { margin: 0; font-size: clamp(3rem, 7vw, 6rem); color: var(--rd-branco); }
+    .rd-catalogo__cab p { margin: 16px 0 0; color: var(--rd-sobre-conves-2); max-width: 58ch; font-size: 1.08rem; }
+    .rd-catalogo__busca { display: flex; align-items: center; border: 2px solid rgba(244,243,238,.35); background: rgba(10,18,30,.55); border-radius: var(--rd-raio); }
+    .rd-catalogo__busca:focus-within { border-color: var(--rd-amarelo); }
+    .rd-catalogo__busca svg { width: 20px; height: 20px; margin-left: 14px; color: var(--rd-sobre-conves-2); flex: none; }
+    .rd-catalogo__busca input { flex: 1; min-width: 0; border: 0; background: none; color: var(--rd-branco); padding: 15px 12px; font-size: 1.05rem; outline: none; }
+    .rd-catalogo__busca input::placeholder { color: #8796aa; }
+    .rd-catalogo__barra { color: var(--rd-sobre-conves); position: sticky; top: 76px; z-index: 20; background: var(--rd-conves); border-top: 1px solid rgba(244,243,238,.12); border-bottom: 3px solid var(--rd-amarelo); }
+    .rd-catalogo__filtros { display: flex; overflow-x: auto; scrollbar-width: none; }
+    .rd-catalogo__filtros::-webkit-scrollbar { display: none; }
+    .rd-catalogo__filtros button { flex: none; display: flex; align-items: baseline; gap: 8px; padding: 14px 16px; border: 0; border-right: 1px solid rgba(244,243,238,.12); background: none; color: var(--rd-sobre-conves-2); font-family: var(--rd-fonte-rotulo); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; font-size: .98rem; transition: background-color .2s, color .2s; }
+    .rd-catalogo__filtros button b { font-family: var(--rd-fonte-stencil); font-size: 1.15rem; color: var(--rd-amarelo); }
+    .rd-catalogo__filtros button:hover { color: var(--rd-branco); }
+    .rd-catalogo__filtros button[aria-pressed="true"] { background: var(--rd-amarelo); color: var(--rd-conves); }
+    .rd-catalogo__filtros button[aria-pressed="true"] b { color: var(--rd-conves); }
+    .rd-catalogo__info { padding: 18px 0 0; color: var(--rd-tinta-2); font-size: .95rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+    .rd-cat { padding-top: 40px; scroll-margin-top: 140px; }
+    .rd-cat__cab { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-bottom: 14px; border-bottom: 2px solid var(--rd-tinta); margin-bottom: 2px; }
+    .rd-cat__cab h2 { margin: 0; font-size: clamp(1.9rem, 3.2vw, 2.7rem); }
+    .rd-cat__cab .rd-rotulo { color: var(--rd-tinta-2); }
+    .rd-cat__grelha { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 2px; background: var(--rd-linha); border: 2px solid var(--rd-linha); border-top: 0; }
+    .rd-cat__nada { padding: 48px 0; font-size: 1.1rem; max-width: 60ch; }
+    @media (max-width: 860px) {
+      .rd-catalogo__linha { grid-template-columns: 1fr; }
+      .rd-catalogo__barra { top: 66px; }
+      .rd-cat__grelha { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+  <div class="rd-catalogo__cab">
+    <div class="rd-caixa rd-catalogo__linha">
+      <div>
+        <h1 class="rd-stencil" id="rd-catalogo-t">Catálogo</h1>
+        <p>EPI, materiais e ferramentas com preço em kwanzas. Junte os artigos à cotação e envie a lista por WhatsApp ou email. O preço final vem na nossa resposta, conforme stock e quantidade.</p>
+      </div>
+      <label class="rd-catalogo__busca">
+        {{ICON lupa}}
+        <span class="rd-vh">Procurar artigo</span>
+        <input type="search" placeholder="Procurar: luvas, Dräger, cinta…" autocomplete="off" data-rd-busca>
+      </label>
+    </div>
+  </div>
+  <div class="rd-catalogo__barra">
+    <div class="rd-caixa rd-catalogo__filtros" role="toolbar" aria-label="Filtrar por categoria" data-rd-filtros></div>
+  </div>
+  <div class="rd-caixa rd-catalogo__lista">
+    <div class="rd-catalogo__info"><span aria-live="polite" data-rd-info></span><span>Preço final confirmado na resposta à cotação</span></div>
+    <div class="rd-prods" data-rd-grelha>
+      <noscript><p class="rd-cat__nada">O catálogo precisa de JavaScript. Pode pedir a lista de preços por WhatsApp: +244 947 018 275.</p></noscript>
+    </div>
+  </div>
+</section>

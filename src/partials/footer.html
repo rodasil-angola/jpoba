@@ -1,0 +1,80 @@
+<footer class="rd-rodape">
+  <div class="rd-caixa">
+    <div class="rd-rodape__grelha">
+      <div>
+        <a class="rd-rodape__logo" href="index.html"><img src="assets/img/logo-branco.webp" alt="JPOBA" width="560" height="294" loading="lazy"></a>
+        <p>EPI, materiais, ferramentas e equipas técnicas para obras em terra e no mar. Luanda, Angola.</p>
+      </div>
+      <div>
+        <h3>Catálogo</h3>
+        <ul>
+          <li><a href="catalogo.html#botas">Botas de segurança</a></li>
+          <li><a href="catalogo.html#respiratoria">Proteção respiratória</a></li>
+          <li><a href="catalogo.html#fatos">Fatos de trabalho</a></li>
+          <li><a href="catalogo.html#ferramentas">Materiais e ferramentas</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Empresa</h3>
+        <ul>
+          <li><a href="servicos.html">Serviços</a></li>
+          <li><a href="servicos.html#mao-de-obra">Mão de obra qualificada</a></li>
+          <li><a href="empresa.html">Sobre a JPOBA</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contacto</h3>
+        <ul>
+          <li><a href="https://wa.me/244947018275" target="_blank" rel="noopener">+244 947 018 275</a></li>
+          <li><a href="mailto:geral@jpoba.ao">geral@jpoba.ao</a></li>
+          <li>Cazenga, Luanda<br>(Marcos Histórico)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="rd-rodape__base">
+      <span>© {{YEAR}} JPOBA – Prestação de Serviços &amp; Comércio, Lda.</span>
+      <span>Preços em Kz, sujeitos a confirmação na resposta à cotação.</span>
+    </div>
+  </div>
+</footer>
+
+<button class="rd-placa" type="button" data-rd-placa hidden aria-haspopup="dialog" aria-controls="rd-gaveta">
+  <span class="rd-placa__num" aria-hidden="true"><i data-rd-num>0</i></span>
+  <span class="rd-placa__t">Cotação</span>
+  <span class="rd-placa__s" data-rd-placa-s>0 artigos</span>
+</button>
+
+<div class="rd-gaveta" id="rd-gaveta" data-rd-gaveta aria-hidden="true">
+  <button class="rd-gaveta__fundo" type="button" tabindex="-1" data-rd-fechar aria-label="Fechar"></button>
+  <section class="rd-gaveta__painel" role="dialog" aria-modal="true" aria-labelledby="rd-gaveta-t">
+    <div class="rd-gaveta__cab">
+      <div>
+        <h2 class="rd-stencil" id="rd-gaveta-t">A sua cotação</h2>
+        <p>Envie a lista por WhatsApp ou email. Respondemos com preço final e prazo.</p>
+      </div>
+      <button class="rd-gaveta__fechar" type="button" data-rd-fechar aria-label="Fechar">{{ICON fechar}}</button>
+    </div>
+    <div class="rd-gaveta__corpo">
+      <ul class="rd-lista" data-rd-lista></ul>
+      <div class="rd-vazia" data-rd-vazia>
+        <strong>Lista vazia</strong>
+        Abra o <a href="catalogo.html">catálogo</a>, escolha os artigos e a quantidade, e carregue em “Adicionar”.
+      </div>
+      <div data-rd-com-itens hidden>
+        <div class="rd-total"><span>Total estimado</span><b data-rd-total>0 Kz</b></div>
+        <p class="rd-nota">Valor calculado com os preços do catálogo. O preço final depende do stock e da quantidade.</p>
+        <div class="rd-campos">
+          <div class="rd-campo"><label for="rd-nome">Nome</label><input id="rd-nome" name="nome" autocomplete="name" data-rd-dado></div>
+          <div class="rd-campo"><label for="rd-empresa">Empresa</label><input id="rd-empresa" name="empresa" autocomplete="organization" data-rd-dado></div>
+          <div class="rd-campo rd-campo--largo"><label for="rd-entrega">Local de entrega</label><input id="rd-entrega" name="entrega" placeholder="Ex.: Viana, Luanda" data-rd-dado></div>
+          <div class="rd-campo rd-campo--largo"><label for="rd-obs">Observações</label><textarea id="rd-obs" name="obs" placeholder="Tamanhos de botas e fatos, prazo, NIF para fatura…" data-rd-dado></textarea></div>
+        </div>
+      </div>
+    </div>
+    <div class="rd-gaveta__pe">
+      <a class="rd-btn rd-btn--whats" href="#" target="_blank" rel="noopener" data-rd-enviar="whatsapp">{{ICON whats}}Enviar por WhatsApp</a>
+      <a class="rd-btn rd-btn--escuro" href="#" data-rd-enviar="email">{{ICON mail}}Enviar por email</a>
+      <p class="rd-gaveta__aviso">Abre o WhatsApp ou o seu programa de email com a mensagem pronta. Nada é enviado sem a sua confirmação.</p>
+    </div>
+  </section>
+</div>

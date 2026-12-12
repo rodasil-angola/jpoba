@@ -1,0 +1,30 @@
+<section class="rd-fecho" aria-labelledby="rd-fecho-t">
+  <style>
+    .rd-fecho { position: relative; overflow: hidden; color: var(--rd-sobre-conves); padding: var(--rd-espaco-xl) 0; background: var(--rd-marinho); }
+    .rd-fecho::before { content: ""; position: absolute; right: -14vw; top: 50%; width: 52vw; aspect-ratio: 1; transform: translateY(-50%); border-radius: 50%; border: clamp(18px, 2.6vw, 40px) solid var(--rd-amarelo); opacity: .9; }
+    .rd-fecho__g { position: relative; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+    .rd-fecho h2 { margin: 0; font-size: clamp(2.8rem, 6vw, 5.2rem); color: var(--rd-branco); }
+    .rd-fecho p { margin: 20px 0 0; font-size: 1.12rem; max-width: 50ch; color: #d4deec; }
+    .rd-fecho__placa { background: var(--rd-conves); border: 3px solid var(--rd-amarelo); padding: 26px 26px 22px; display: grid; gap: 14px; }
+    .rd-fecho__placa dl { margin: 0; display: grid; gap: 12px; }
+    .rd-fecho__placa dt { font-family: var(--rd-fonte-rotulo); text-transform: uppercase; letter-spacing: .08em; font-size: .82rem; color: var(--rd-sobre-conves-2); }
+    .rd-fecho__placa dd { margin: 2px 0 0; font-size: 1.15rem; font-weight: 600; color: var(--rd-branco); }
+    .rd-fecho__placa dd a { text-decoration: none; }
+    .rd-fecho__placa dd a:hover { color: var(--rd-amarelo); }
+    @media (max-width: 860px) { .rd-fecho__g { grid-template-columns: 1fr; } .rd-fecho::before { width: 90vw; right: -50vw; } }
+  </style>
+  <div class="rd-caixa rd-fecho__g">
+    <div data-rd-in>
+      <h2 class="rd-stencil" id="rd-fecho-t">Tem uma lista? Mande-a já.</h2>
+      <p>Pode enviar a cotação pelo catálogo ou escrever-nos diretamente com a lista de material, a quantidade e o local de entrega. Respondemos com preço final e prazo.</p>
+    </div>
+    <div class="rd-fecho__placa" data-rd-in>
+      <dl>
+        <div><dt>WhatsApp e telefone</dt><dd><a href="https://wa.me/244947018275" target="_blank" rel="noopener">+244 947 018 275</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:geral@jpoba.ao">geral@jpoba.ao</a></dd></div>
+        <div><dt>Morada</dt><dd>Cazenga, Luanda (Marcos Histórico)</dd></div>
+      </dl>
+      <a class="rd-btn rd-btn--whats" href="https://wa.me/244947018275?text=Ol%C3%A1%20JPOBA%2C%20gostaria%20de%20pedir%20uma%20cota%C3%A7%C3%A3o." target="_blank" rel="noopener">{{ICON whats}}Falar no WhatsApp</a>
+    </div>
+  </div>
+</section>

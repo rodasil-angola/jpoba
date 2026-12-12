@@ -1,0 +1,63 @@
+/*
+  JPOBA · tokens de design (mundo "Heliponto offshore")
+  Colar também em Aparência → Personalizar → CSS Adicional do WordPress,
+  para que os blocos nativos (WooCommerce, menu, formulários) usem a mesma paleta.
+*/
+:root {
+  /* Convés: fundo escuro de tinta antiderrapante, painéis na cor do logo */
+  --rd-conves: #132235;
+  --rd-conves-2: #182b42;
+  --rd-marinho: #0b3d72;        /* azul do logo */
+  --rd-azul: #3b73c4;           /* azul de destaque do logo */
+  --rd-amarelo: #f2c418;        /* marcação do círculo de aterragem: só tinta, nunca brilho */
+  --rd-amarelo-escuro: #c99e00;
+  --rd-branco: #f4f3ee;         /* linhas e letras pintadas */
+  --rd-vermelho: #c8342b;       /* limites e alertas */
+  --rd-verde: #1f8a5a;          /* confirmação */
+
+  /* Antepara: painéis claros para leitura densa (catálogo) */
+  --rd-antepara: #eceae3;
+  --rd-papel: #fbfaf6;
+  --rd-tinta: #121c2a;
+  --rd-tinta-2: #3c4859;
+  --rd-linha: #cfccc2;
+
+  /* Texto sobre o convés */
+  --rd-sobre-conves: #f4f3ee;
+  --rd-sobre-conves-2: #aebbcc;
+
+  --rd-cor-primaria: var(--rd-marinho);
+  --rd-cor-destaque: var(--rd-amarelo);
+
+  /* Tipografia */
+  --rd-fonte-stencil: "Big Shoulders Stencil Display", "Barlow Condensed", "Arial Narrow", sans-serif;
+  --rd-fonte-rotulo: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --rd-fonte-corpo: "Barlow", "Segoe UI", Roboto, Arial, sans-serif;
+
+  /* Espaçamento */
+  --rd-espaco-xs: 8px;
+  --rd-espaco-sm: 16px;
+  --rd-espaco-md: 24px;
+  --rd-espaco-lg: 48px;
+  --rd-espaco-xl: clamp(64px, 9vw, 128px);
+  --rd-largura: 1320px;
+  --rd-margem: clamp(20px, 4vw, 56px);
+
+  /* Cantos retos: o convés é pintado, não arredondado */
+  --rd-raio: 2px;
+  --rd-sombra: 0 10px 30px -12px rgba(8, 16, 28, 0.45);
+  --rd-traco: 2px;
+  --rd-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* PROVISÓRIO · teste de fontes com o cliente (remover depois da escolha) */
+:root[data-rd-fonte="b"] {
+  --rd-fonte-stencil: "Saira Extra Condensed", "Arial Narrow", sans-serif;
+  --rd-fonte-rotulo: "Saira Condensed", "Arial Narrow", sans-serif;
+  --rd-fonte-corpo: "Saira", "Segoe UI", Roboto, Arial, sans-serif;
+}
+:root[data-rd-fonte="c"] {
+  --rd-fonte-stencil: "Chakra Petch", "Arial Narrow", sans-serif;
+  --rd-fonte-rotulo: "Chakra Petch", "Arial Narrow", sans-serif;
+  --rd-fonte-corpo: "IBM Plex Sans", "Segoe UI", Roboto, Arial, sans-serif;
+}

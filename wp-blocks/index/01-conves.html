@@ -1,0 +1,107 @@
+<section class="rd-conves" aria-labelledby="rd-conves-t">
+  <style>
+    .rd-conves {
+      position: relative; overflow: hidden; color: var(--rd-sobre-conves);
+      background-color: var(--rd-conves);
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .95 0 0 0 0 .95 0 0 0 0 .93 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+        linear-gradient(rgba(244,243,238,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(244,243,238,.045) 1px, transparent 1px);
+      background-size: 220px 220px, 160px 160px, 160px 160px;
+    }
+    .rd-conves__palco { position: relative; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); align-items: center; min-height: min(calc(100svh - 76px - 132px), 760px); padding-block: clamp(40px, 6vw, 80px); }
+    .rd-conves__texto { position: relative; z-index: 2; max-width: 720px; }
+    .rd-conves h1 { margin: 0; font-size: clamp(3.1rem, 7.4vw, 6rem); color: var(--rd-branco); text-wrap: balance; }
+    .rd-conves h1 em { font-style: normal; color: var(--rd-amarelo); }
+    .rd-conves__apoio { margin: 26px 0 0; font-size: clamp(1.05rem, 1.4vw, 1.22rem); color: var(--rd-sobre-conves-2); max-width: 56ch; }
+    .rd-conves__busca { margin-top: 32px; display: flex; max-width: 600px; border: 2px solid rgba(244,243,238,.35); border-radius: var(--rd-raio); background: rgba(10,18,30,.55); transition: border-color .2s; }
+    .rd-conves__busca:focus-within { border-color: var(--rd-amarelo); }
+    .rd-conves__busca svg { width: 20px; height: 20px; margin: 0 4px 0 16px; align-self: center; color: var(--rd-sobre-conves-2); flex: none; }
+    .rd-conves__busca input { flex: 1; min-width: 0; border: 0; background: none; color: var(--rd-branco); padding: 16px 10px; font-size: 1.05rem; outline: none; }
+    .rd-conves__busca input::placeholder { color: #8796aa; }
+    .rd-conves__busca button { border: 0; background: var(--rd-amarelo); color: var(--rd-conves); padding: 0 22px; font-family: var(--rd-fonte-rotulo); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: 1rem; }
+    .rd-conves__busca button:hover { background: var(--rd-branco); }
+    .rd-conves__acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+
+    /* Círculo de aterragem: cortado pela margem direita */
+    .rd-conves__heli { position: relative; justify-self: end; width: min(760px, 58vw); aspect-ratio: 1; margin-right: calc(-1 * clamp(120px, 14vw, 230px)); }
+    .rd-conves__heli > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .rd-conves__anel-txt { font-family: var(--rd-fonte-stencil); font-weight: 800; font-size: 22px; letter-spacing: .3em; fill: var(--rd-branco); opacity: .9; }
+    .rd-orbita { position: absolute; inset: 0; animation: rd-girar 140s linear infinite; }
+    .rd-orbita:hover, .rd-orbita:focus-within { animation-play-state: paused; }
+    .rd-orbita__item { position: absolute; left: var(--x); top: var(--y); width: 14%; aspect-ratio: 1; margin: -7% 0 0 -7%; }
+    .rd-orbita__item > div { width: 100%; height: 100%; animation: rd-girar 140s linear infinite reverse; }
+    .rd-orbita:hover .rd-orbita__item > div, .rd-orbita:focus-within .rd-orbita__item > div { animation-play-state: paused; }
+    .rd-orbita__btn { position: relative; display: block; width: 100%; height: 100%; padding: 0; border-radius: 50%; border: 4px solid var(--rd-conves); background: #fff; box-shadow: 0 0 0 3px var(--rd-amarelo), var(--rd-sombra); overflow: visible; transition: transform .35s var(--rd-ease), box-shadow .35s; }
+    .rd-orbita__btn img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; padding: 10%; background: #fff; }
+    .rd-orbita__btn::after { content: "+"; position: absolute; right: -4%; bottom: -2%; width: 34%; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: var(--rd-amarelo); color: var(--rd-conves); font: 700 1.2rem/1 var(--rd-fonte-corpo); box-shadow: 0 0 0 3px var(--rd-conves); }
+    .rd-orbita__btn:hover, .rd-orbita__btn:focus-visible { transform: scale(1.1); }
+    .rd-orbita__btn.is-na-lista::after { content: "✓"; background: #25d366; }
+    .rd-orbita__dica { position: absolute; left: 50%; top: 100%; transform: translate(-50%, 10px); white-space: nowrap; background: var(--rd-branco); color: var(--rd-conves); font: 600 .85rem/1.2 var(--rd-fonte-corpo); padding: 6px 10px; border-radius: var(--rd-raio); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 3; }
+    .rd-orbita__btn:hover .rd-orbita__dica, .rd-orbita__btn:focus-visible .rd-orbita__dica { opacity: 1; transform: translate(-50%, 4px); }
+    @keyframes rd-girar { to { transform: rotate(360deg); } }
+    .rd-calmo .rd-orbita, .rd-calmo .rd-orbita__item > div { animation: none; }
+
+    /* Marcações de borda: categorias */
+    .rd-conves__borda { position: relative; z-index: 2; border-top: 1px solid rgba(244,243,238,.14); background: rgba(9,16,27,.55); }
+    .rd-conves__cats { display: grid; grid-template-columns: repeat(7, 1fr); }
+    .rd-conves__cats a { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; min-height: 118px; padding: 18px 16px 16px; text-decoration: none; border-left: 1px solid rgba(244,243,238,.14); transition: background-color .25s, color .25s; }
+    .rd-conves__cats a:last-child { border-right: 1px solid rgba(244,243,238,.14); }
+    .rd-conves__cats b { font-family: var(--rd-fonte-stencil); font-size: 2.4rem; line-height: .9; color: var(--rd-amarelo); }
+    .rd-conves__cats span { font-family: var(--rd-fonte-rotulo); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; font-size: .98rem; line-height: 1.15; color: var(--rd-branco); }
+    .rd-conves__cats a:hover { background: var(--rd-amarelo); }
+    .rd-conves__cats a:hover b, .rd-conves__cats a:hover span { color: var(--rd-conves); }
+
+    @media (max-width: 1100px) {
+      .rd-conves__cats { grid-template-columns: repeat(4, 1fr); }
+      .rd-conves__cats a { border-bottom: 1px solid rgba(244,243,238,.14); }
+    }
+    @media (max-width: 860px) {
+      .rd-conves__palco { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-bottom: 0; }
+      .rd-conves__heli { width: 118vw; justify-self: center; margin: 8px 0 -38vw; }
+      .rd-conves__cats { grid-template-columns: repeat(2, 1fr); }
+      .rd-conves__cats a { min-height: 92px; }
+      .rd-conves__cats a:last-child { grid-column: span 2; }
+    }
+    @media (max-width: 860px) and (min-width: 0px) {
+      .rd-conves__busca button span { display: none; }
+    }
+  </style>
+
+  <div class="rd-caixa rd-conves__palco">
+    <div class="rd-conves__texto">
+      <h1 class="rd-stencil" id="rd-conves-t" data-rd-in>EPI, materiais e equipas para <em>terra e mar</em></h1>
+      <p class="rd-conves__apoio" data-rd-in>Botas, capacetes, proteção respiratória, fatos, cintas de carga e ferramentas, com preço à vista. Escolha os artigos, indique as quantidades e mande a lista por WhatsApp. Também montamos as equipas técnicas para a obra.</p>
+      <form class="rd-conves__busca" action="catalogo.html" method="get" role="search" data-rd-pesquisa data-rd-in>
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" stroke="currentColor" stroke-width="2"/><path d="m13 13 5.5 5.5" stroke="currentColor" stroke-width="2"/></svg>
+        <label class="rd-vh" for="rd-q">Procurar no catálogo</label>
+        <input id="rd-q" name="q" type="search" placeholder="Procurar: botas, abafador, Tyvek…" autocomplete="off">
+        <button type="submit">Procurar</button>
+      </form>
+      <div class="rd-conves__acoes" data-rd-in>
+        <a class="rd-btn" href="catalogo.html">Ver o catálogo <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5" stroke="currentColor" stroke-width="2"/></svg></a>
+        <a class="rd-btn rd-btn--linha" href="servicos.html">Serviços e equipas</a>
+      </div>
+    </div>
+
+    <div class="rd-conves__heli" aria-label="Alguns artigos do catálogo: toque para juntar à cotação">
+      <svg viewBox="0 0 1000 1000" aria-hidden="true">
+        <defs><path id="rd-anel" d="M500,500 m-468,0 a468,468 0 1,1 936,0 a468,468 0 1,1 -936,0"/></defs>
+        <circle cx="500" cy="500" r="498" fill="none" stroke="rgba(244,243,238,.4)" stroke-width="3" stroke-dasharray="20 18"/>
+        <circle cx="500" cy="500" r="430" fill="none" stroke="#f2c418" stroke-width="56"/>
+        <text class="rd-conves__anel-txt"><textPath href="#rd-anel" textLength="2925" lengthAdjust="spacing">JPOBA · SOLUÇÕES ON/OFFSHORE · EPI · MATERIAIS · EQUIPAS TÉCNICAS · CAZENGA · LUANDA · ANGOLA ·</textPath></text>
+        <g fill="#f4f3ee">
+          <rect x="350" y="330" width="70" height="340"/>
+          <rect x="580" y="330" width="70" height="340"/>
+          <rect x="420" y="465" width="160" height="70"/>
+        </g>
+      </svg>
+      <div class="rd-orbita"><div class="rd-orbita__item" style="--x:50.00%;--y:18.50%"><div><button type="button" class="rd-orbita__btn" data-rd-add="bota-red-wing-com-atacadores" aria-label="Juntar à cotação: Bota Red Wing com atacadores, 95.000 Kz"><img src="assets/produtos/bota-red-wing-com-atacadores.webp" alt="" width="480" height="480"><span class="rd-orbita__dica">Bota Red Wing com atacadores · 95.000 Kz</span></button></div></div><div class="rd-orbita__item" style="--x:72.27%;--y:27.73%"><div><button type="button" class="rd-orbita__btn" data-rd-add="capacete-msa" aria-label="Juntar à cotação: Capacete MSA, 28.000 Kz"><img src="assets/produtos/capacete-msa.webp" alt="" width="480" height="480"><span class="rd-orbita__dica">Capacete MSA · 28.000 Kz</span></button></div></div><div class="rd-orbita__item" style="--x:81.50%;--y:50.00%"><div><button type="button" class="rd-orbita__btn" data-rd-add="mascara-respiratoria-drager" aria-label="Juntar à cotação: Máscara respiratória Dräger, 120.000 Kz"><img src="assets/produtos/mascara-respiratoria-drager.webp" alt="" width="480" height="480"><span class="rd-orbita__dica">Máscara respiratória Dräger · 120.000 Kz</span></button></div></div><div class="rd-orbita__item" style="--x:72.27%;--y:72.27%"><div><button type="button" class="rd-orbita__btn" data-rd-add="fato-macaco-ignifugo-frc" aria-label="Juntar à cotação: Fato-macaco ignífugo (FRC), 55.000 Kz"><img src="assets/produtos/fato-macaco-ignifugo-frc.webp" alt="" width="480" height="480"><span class="rd-orbita__dica">Fato-macaco ignífugo (FRC) · 55.000 Kz</span></button></div></div><div class="rd-orbita__item" style="--x:50.00%;--y:81.50%"><div><button type="button" class="rd-orbita__btn" data-rd-add="luvas-mechanix" aria-label="Juntar à cotação: Luvas Mechanix, 22.000 Kz"><img src="assets/produtos/luvas-mechanix.webp" alt="" width="480" height="480" loading="lazy"><span class="rd-orbita__dica">Luvas Mechanix · 22.000 Kz</span></button></div></div><div class="rd-orbita__item" style="--x:27.73%;--y:72.27%"><div><button type="button" class="rd-orbita__btn" data-rd-add="abafador-3m-de-arco" aria-label="Juntar à cotação: Abafador 3M de arco, 28.000 Kz"><img src="assets/produtos/abafador-3m-de-arco.webp" alt="" width="480" height="480" loading="lazy"><span class="rd-orbita__dica">Abafador 3M de arco · 28.000 Kz</span></button></div></div><div class="rd-orbita__item" style="--x:18.50%;--y:50.00%"><div><button type="button" class="rd-orbita__btn" data-rd-add="cinta-de-carga-3-t" aria-label="Juntar à cotação: Cinta de carga 3 t, 23.000 Kz"><img src="assets/produtos/cinta-de-carga-3-t.webp" alt="" width="480" height="480" loading="lazy"><span class="rd-orbita__dica">Cinta de carga 3 t · 23.000 Kz</span></button></div></div><div class="rd-orbita__item" style="--x:27.73%;--y:27.73%"><div><button type="button" class="rd-orbita__btn" data-rd-add="fato-descartavel-tyvek" aria-label="Juntar à cotação: Fato descartável Tyvek, 9.500 Kz"><img src="assets/produtos/fato-descartavel-tyvek.webp" alt="" width="480" height="480" loading="lazy"><span class="rd-orbita__dica">Fato descartável Tyvek · 9.500 Kz</span></button></div></div></div>
+    </div>
+  </div>
+
+  <div class="rd-conves__borda">
+    <nav class="rd-caixa rd-conves__cats" aria-label="Categorias do catálogo"><a href="catalogo.html#botas"><b>08</b><span>Botas de segurança</span></a><a href="catalogo.html#capacetes"><b>08</b><span>Capacetes e viseiras</span></a><a href="catalogo.html#respiratoria"><b>10</b><span>Máscaras e proteção respiratória</span></a><a href="catalogo.html#fatos"><b>08</b><span>Fatos de trabalho e descartáveis</span></a><a href="catalogo.html#luvas"><b>17</b><span>Luvas, máscaras de pó e coletes</span></a><a href="catalogo.html#altura-audicao"><b>14</b><span>Óculos, abafadores e cintas</span></a><a href="catalogo.html#ferramentas"><b>15</b><span>Materiais e ferramentas</span></a></nav>
+  </div>
+  <div class="rd-chevrons" aria-hidden="true"></div>
+</section>

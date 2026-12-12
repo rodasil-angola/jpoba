@@ -1,0 +1,763 @@
+{
+ "moeda": "Kz",
+ "atualizado": "2026-12-12",
+ "categorias": [
+  {
+   "id": "botas",
+   "nome": "Botas de segurança",
+   "total": 7
+  },
+  {
+   "id": "capacetes",
+   "nome": "Capacetes e viseiras",
+   "total": 8
+  },
+  {
+   "id": "respiratoria",
+   "nome": "Máscaras e proteção respiratória",
+   "total": 10
+  },
+  {
+   "id": "fatos",
+   "nome": "Fatos de trabalho e descartáveis",
+   "total": 8
+  },
+  {
+   "id": "luvas",
+   "nome": "Luvas, máscaras de pó e coletes",
+   "total": 17
+  },
+  {
+   "id": "altura-audicao",
+   "nome": "Óculos, abafadores e cintas",
+   "total": 14
+  },
+  {
+   "id": "ferramentas",
+   "nome": "Materiais e ferramentas",
+   "total": 16
+  }
+ ],
+ "produtos": [
+  {
+   "id": "bota-coverguard",
+   "nome": "Bota Coverguard",
+   "categoria": "botas",
+   "preco_kz": 65000,
+   "unidade": null,
+   "imagem": "img/p04-01.jpg",
+   "nome_original": "Bota coverguard"
+  },
+  {
+   "id": "bota-red-wing-com-atacadores",
+   "nome": "Bota Red Wing com atacadores",
+   "categoria": "botas",
+   "preco_kz": 95000,
+   "unidade": null,
+   "imagem": "img/p04-02.jpg",
+   "nome_original": "Bota Redwing"
+  },
+  {
+   "id": "bota-mts",
+   "nome": "Bota MTS",
+   "categoria": "botas",
+   "preco_kz": 65000,
+   "unidade": null,
+   "imagem": "img/p04-03.jpg",
+   "nome_original": "Bota MTS"
+  },
+  {
+   "id": "bota-dunlop",
+   "nome": "Bota Dunlop",
+   "categoria": "botas",
+   "preco_kz": 25000,
+   "unidade": null,
+   "imagem": "img/p04-04.jpg",
+   "nome_original": "Bota Dulomp"
+  },
+  {
+   "id": "bota-jallatte",
+   "nome": "Bota Jallatte",
+   "categoria": "botas",
+   "preco_kz": 80000,
+   "unidade": null,
+   "imagem": "img/p04-05.jpg",
+   "nome_original": "Bota Jalatte"
+  },
+  {
+   "id": "bota-safety-boy",
+   "nome": "Bota Safety Boy",
+   "categoria": "botas",
+   "preco_kz": 65000,
+   "unidade": null,
+   "imagem": "img/p04-06.jpg",
+   "nome_original": "Bota Safetboy"
+  },
+  {
+   "id": "bota-red-wing-de-calcar-cano-alto",
+   "nome": "Bota Red Wing de calçar (cano alto)",
+   "categoria": "botas",
+   "preco_kz": 95000,
+   "unidade": null,
+   "imagem": "img/p04-07.jpg",
+   "nome_original": "Bota Redwing"
+  },
+  {
+   "id": "capacete-msa",
+   "nome": "Capacete MSA",
+   "categoria": "capacetes",
+   "preco_kz": 28000,
+   "unidade": null,
+   "imagem": "img/p05-01.jpg",
+   "nome_original": "Capacete MSA"
+  },
+  {
+   "id": "viseira-com-arnes-amarela",
+   "nome": "Viseira com arnês (amarela)",
+   "categoria": "capacetes",
+   "preco_kz": 33000,
+   "unidade": null,
+   "imagem": "img/p05-02.jpg",
+   "nome_original": "Capacete VISER"
+  },
+  {
+   "id": "capacete-de-altura",
+   "nome": "Capacete de Altura",
+   "categoria": "capacetes",
+   "preco_kz": 50000,
+   "unidade": null,
+   "imagem": "img/p05-03.jpg",
+   "nome_original": "Capacete de Altura"
+  },
+  {
+   "id": "suporte-de-viseira",
+   "nome": "Suporte de viseira",
+   "categoria": "capacetes",
+   "preco_kz": 14000,
+   "unidade": null,
+   "imagem": "img/p05-04.jpg",
+   "nome_original": "Suporte VISER"
+  },
+  {
+   "id": "capacete-jps",
+   "nome": "Capacete JPS",
+   "categoria": "capacetes",
+   "preco_kz": 19000,
+   "unidade": null,
+   "imagem": "img/p05-05.jpg",
+   "nome_original": "Capacete JPS"
+  },
+  {
+   "id": "viseira-com-arnes-azul",
+   "nome": "Viseira com arnês (azul)",
+   "categoria": "capacetes",
+   "preco_kz": 33000,
+   "unidade": null,
+   "imagem": "img/p05-06.jpg",
+   "nome_original": "Capacete VISER"
+  },
+  {
+   "id": "arco-de-viseira",
+   "nome": "Arco de viseira",
+   "categoria": "capacetes",
+   "preco_kz": 7000,
+   "unidade": null,
+   "imagem": "img/p05-07.jpg",
+   "nome_original": "Filtro VISER"
+  },
+  {
+   "id": "pelicula-de-viseira",
+   "nome": "Película de viseira",
+   "categoria": "capacetes",
+   "preco_kz": 7000,
+   "unidade": null,
+   "imagem": "img/p05-08.jpg",
+   "nome_original": "Pelicula VISER"
+  },
+  {
+   "id": "mascara-facial-completa-filtro-frontal",
+   "nome": "Máscara facial completa (filtro frontal)",
+   "categoria": "respiratoria",
+   "preco_kz": 58000,
+   "unidade": null,
+   "imagem": "img/p06-01.jpg",
+   "nome_original": "Mascara Rs. Sundstrom"
+  },
+  {
+   "id": "mascara-respiratoria-3m-bombeiro",
+   "nome": "Máscara respiratória 3M (bombeiro)",
+   "categoria": "respiratoria",
+   "preco_kz": 280000,
+   "unidade": null,
+   "imagem": "img/p06-02.jpg",
+   "nome_original": "Mascara Rs. 3M Bombeiro"
+  },
+  {
+   "id": "mascara-respiratoria-drager",
+   "nome": "Máscara respiratória Dräger",
+   "categoria": "respiratoria",
+   "preco_kz": 120000,
+   "unidade": null,
+   "imagem": "img/p06-03.jpg",
+   "nome_original": "Mascara Rs. Drage"
+  },
+  {
+   "id": "mascara-facial-completa-sundstrom-filtros-laterais",
+   "nome": "Máscara facial completa Sundström (filtros laterais)",
+   "categoria": "respiratoria",
+   "preco_kz": 120000,
+   "unidade": null,
+   "imagem": "img/p06-04.jpg",
+   "nome_original": "Mascara Rs. Sundstrom"
+  },
+  {
+   "id": "respiratorio-de-pintura-3m",
+   "nome": "Respiratório de pintura 3M",
+   "categoria": "respiratoria",
+   "preco_kz": 35000,
+   "unidade": null,
+   "imagem": "img/p06-05.jpg",
+   "nome_original": "Respiratorio de Pintura 3M"
+  },
+  {
+   "id": "meia-mascara-3m-com-filtros",
+   "nome": "Meia-máscara 3M com filtros",
+   "categoria": "respiratoria",
+   "preco_kz": 35000,
+   "unidade": null,
+   "imagem": "img/p06-06.jpg",
+   "nome_original": "Respiratorio 3M"
+  },
+  {
+   "id": "meia-mascara-3m-serie-6000-kit",
+   "nome": "Meia-máscara 3M série 6000 (kit)",
+   "categoria": "respiratoria",
+   "preco_kz": 35000,
+   "unidade": null,
+   "imagem": "img/p06-07.jpg",
+   "nome_original": "Respiratorio 3M"
+  },
+  {
+   "id": "filtro-3m",
+   "nome": "Filtro 3M",
+   "categoria": "respiratoria",
+   "preco_kz": 25000,
+   "unidade": null,
+   "imagem": "img/p06-08.jpg",
+   "nome_original": "Filtro 3M"
+  },
+  {
+   "id": "respirador",
+   "nome": "Respirador",
+   "categoria": "respiratoria",
+   "preco_kz": 10000,
+   "unidade": null,
+   "imagem": "img/p06-09.jpg",
+   "nome_original": "Respirador"
+  },
+  {
+   "id": "mascara-respiratoria-3m",
+   "nome": "Máscara respiratória 3M",
+   "categoria": "respiratoria",
+   "preco_kz": 175000,
+   "unidade": null,
+   "imagem": "img/p06-10.jpg",
+   "nome_original": "Mascara Rs. 3M"
+  },
+  {
+   "id": "fato-macaco-red-wing",
+   "nome": "Fato-macaco Red Wing",
+   "categoria": "fatos",
+   "preco_kz": 110000,
+   "unidade": null,
+   "imagem": "img/p07-01.jpg",
+   "nome_original": "Fato Macacão Redwing"
+  },
+  {
+   "id": "fato-macaco-ignifugo-frc",
+   "nome": "Fato-macaco ignífugo (FRC)",
+   "categoria": "fatos",
+   "preco_kz": 55000,
+   "unidade": null,
+   "imagem": "img/p07-02.jpg",
+   "nome_original": "Fato Macacão F.R.C"
+  },
+  {
+   "id": "fato-de-duas-pecas-red-wing",
+   "nome": "Fato de duas peças Red Wing",
+   "categoria": "fatos",
+   "preco_kz": 80000,
+   "unidade": null,
+   "imagem": "img/p07-03.jpg",
+   "nome_original": "Fato Divisor Redwing"
+  },
+  {
+   "id": "fato-de-duas-pecas-delta-plus",
+   "nome": "Fato de duas peças Delta Plus",
+   "categoria": "fatos",
+   "preco_kz": 80000,
+   "unidade": null,
+   "imagem": "img/p07-04.jpg",
+   "nome_original": "Fato Divisor DeltaPluis"
+  },
+  {
+   "id": "fato-de-duas-pecas-red-wing-azul-escuro",
+   "nome": "Fato de duas peças Red Wing azul-escuro",
+   "categoria": "fatos",
+   "preco_kz": 80000,
+   "unidade": null,
+   "imagem": "img/p07-05.jpg",
+   "nome_original": "Fato Diviso Redwing azul escuro"
+  },
+  {
+   "id": "fato-de-decapagem",
+   "nome": "Fato de decapagem",
+   "categoria": "fatos",
+   "preco_kz": 90000,
+   "unidade": null,
+   "imagem": "img/fix-031.jpg",
+   "nome_original": "Fato Decapgem"
+  },
+  {
+   "id": "fato-descartavel-tyvek",
+   "nome": "Fato descartável Tyvek",
+   "categoria": "fatos",
+   "preco_kz": 9500,
+   "unidade": null,
+   "imagem": "img/fix-032.jpg",
+   "nome_original": "Fato Dv. TYVEK"
+  },
+  {
+   "id": "fato-descartavel-nodanger",
+   "nome": "Fato descartável Nodanger",
+   "categoria": "fatos",
+   "preco_kz": 5500,
+   "unidade": null,
+   "imagem": "img/p07-08.jpg",
+   "nome_original": "Fato Dv. Nodanger"
+  },
+  {
+   "id": "mascara-de-po-3m",
+   "nome": "Máscara de pó 3M",
+   "categoria": "luvas",
+   "preco_kz": 35000,
+   "unidade": null,
+   "imagem": "img/p08-01.jpg",
+   "nome_original": "Mascara 3m"
+  },
+  {
+   "id": "mascara-de-po-nodanger",
+   "nome": "Máscara de pó Nodanger",
+   "categoria": "luvas",
+   "preco_kz": 950,
+   "unidade": "unidade",
+   "imagem": "img/p08-02.jpg",
+   "nome_original": "Mascara Nodanger c"
+  },
+  {
+   "id": "luvas-nitrilicas-caixa",
+   "nome": "Luvas nitrílicas (caixa)",
+   "categoria": "luvas",
+   "preco_kz": 58000,
+   "unidade": null,
+   "imagem": "img/p08-03.jpg",
+   "nome_original": "Luvas nutriais caixa"
+  },
+  {
+   "id": "luvas-de-pvc-vermelhas",
+   "nome": "Luvas de PVC vermelhas",
+   "categoria": "luvas",
+   "preco_kz": 6000,
+   "unidade": null,
+   "imagem": "img/p08-04.jpg",
+   "nome_original": "Luvas burrachas"
+  },
+  {
+   "id": "luvas-nitrilicas-de-cano-longo",
+   "nome": "Luvas nitrílicas de cano longo",
+   "categoria": "luvas",
+   "preco_kz": 6000,
+   "unidade": null,
+   "imagem": "img/p08-05.jpg",
+   "nome_original": "Luvas burrachas"
+  },
+  {
+   "id": "protetor-de-calcado-cobre-sapatos",
+   "nome": "Protetor de calçado (cobre-sapatos)",
+   "categoria": "luvas",
+   "preco_kz": 8000,
+   "unidade": null,
+   "imagem": "img/p08-06.jpg",
+   "nome_original": "Protetor do pé"
+  },
+  {
+   "id": "luvas-anti-impacto-portwest",
+   "nome": "Luvas anti-impacto Portwest",
+   "categoria": "luvas",
+   "preco_kz": 15500,
+   "unidade": null,
+   "imagem": "img/p08-07.jpg",
+   "nome_original": "Luvas imp. Portwest"
+  },
+  {
+   "id": "luvas-de-mecanico-delta-plus",
+   "nome": "Luvas de mecânico Delta Plus",
+   "categoria": "luvas",
+   "preco_kz": 8500,
+   "unidade": null,
+   "imagem": "img/p08-08.jpg",
+   "nome_original": "Luvas mec. Deltpluis"
+  },
+  {
+   "id": "luvas-de-soldador-cano-alto",
+   "nome": "Luvas de soldador (cano alto)",
+   "categoria": "luvas",
+   "preco_kz": 10500,
+   "unidade": null,
+   "imagem": "img/p08-09.jpg",
+   "nome_original": "Luvas sol. cabed"
+  },
+  {
+   "id": "luvas-mechanix",
+   "nome": "Luvas Mechanix",
+   "categoria": "luvas",
+   "preco_kz": 22000,
+   "unidade": null,
+   "imagem": "img/p08-10.jpg",
+   "nome_original": "Luvas Mechanix"
+  },
+  {
+   "id": "luvas-de-pele-portwest",
+   "nome": "Luvas de pele Portwest",
+   "categoria": "luvas",
+   "preco_kz": 5500,
+   "unidade": null,
+   "imagem": "img/p08-11.jpg",
+   "nome_original": "Luvas portwest"
+  },
+  {
+   "id": "luvas-de-decapagem",
+   "nome": "Luvas de Decapagem",
+   "categoria": "luvas",
+   "preco_kz": 6500,
+   "unidade": null,
+   "imagem": "img/fix-045.jpg",
+   "nome_original": "Luvas de Decapagem"
+  },
+  {
+   "id": "luvas-anti-impacto-kong",
+   "nome": "Luvas anti-impacto Kong",
+   "categoria": "luvas",
+   "preco_kz": 22000,
+   "unidade": null,
+   "imagem": "img/p08-13.jpg",
+   "nome_original": "Luvas imp. Kong"
+  },
+  {
+   "id": "pelicula-de-viseira-3m",
+   "nome": "Película de viseira 3M",
+   "categoria": "luvas",
+   "preco_kz": 5000,
+   "unidade": null,
+   "imagem": "img/p08-14.jpg",
+   "nome_original": "Pelicula 3M"
+  },
+  {
+   "id": "capa-de-chuva",
+   "nome": "Capa de chuva",
+   "categoria": "luvas",
+   "preco_kz": 8500,
+   "unidade": null,
+   "imagem": "img/p08-15.jpg",
+   "nome_original": "Capa de chuva"
+  },
+  {
+   "id": "colete-azul-escuro-com-refletores",
+   "nome": "Colete azul-escuro com refletores",
+   "categoria": "luvas",
+   "preco_kz": 10000,
+   "unidade": null,
+   "imagem": "img/p08-16.jpg",
+   "nome_original": "Colete azul escuro"
+  },
+  {
+   "id": "colete-refletor",
+   "nome": "Colete refletor",
+   "categoria": "luvas",
+   "preco_kz": 6500,
+   "unidade": null,
+   "imagem": "img/fix-050.jpg",
+   "nome_original": "Coletes refletor"
+  },
+  {
+   "id": "oculos-de-seguranca",
+   "nome": "Óculos de segurança",
+   "categoria": "altura-audicao",
+   "preco_kz": 6500,
+   "unidade": null,
+   "imagem": "img/p09-01.jpg",
+   "nome_original": "Oculos de Seg."
+  },
+  {
+   "id": "oculos-de-protecao-ampla-visao",
+   "nome": "Óculos de proteção (ampla visão)",
+   "categoria": "altura-audicao",
+   "preco_kz": 9500,
+   "unidade": null,
+   "imagem": "img/p09-02.jpg",
+   "nome_original": "Oculos marit. seg"
+  },
+  {
+   "id": "oculos-anti-impacto",
+   "nome": "Óculos anti-impacto",
+   "categoria": "altura-audicao",
+   "preco_kz": 9500,
+   "unidade": null,
+   "imagem": "img/p09-03.jpg",
+   "nome_original": "Oculos de Impacto"
+  },
+  {
+   "id": "abafador-honeywell",
+   "nome": "Abafador Honeywell",
+   "categoria": "altura-audicao",
+   "preco_kz": 25000,
+   "unidade": null,
+   "imagem": "img/p09-04.jpg",
+   "nome_original": "Abafador honey"
+  },
+  {
+   "id": "abafador-3m-de-arco",
+   "nome": "Abafador 3M de arco",
+   "categoria": "altura-audicao",
+   "preco_kz": 28000,
+   "unidade": null,
+   "imagem": "img/p09-05.jpg",
+   "nome_original": "Abafador 3M"
+  },
+  {
+   "id": "abafador-msa",
+   "nome": "Abafador MSA",
+   "categoria": "altura-audicao",
+   "preco_kz": 25000,
+   "unidade": null,
+   "imagem": "img/p09-06.jpg",
+   "nome_original": "Abafador MSA"
+  },
+  {
+   "id": "tampoes-auditivos",
+   "nome": "Tampões auditivos",
+   "categoria": "altura-audicao",
+   "preco_kz": 9000,
+   "unidade": null,
+   "imagem": "img/p09-07.jpg",
+   "nome_original": "Tapa orelha"
+  },
+  {
+   "id": "corda-de-retencao-de-ferramentas",
+   "nome": "Corda de retenção de ferramentas",
+   "categoria": "altura-audicao",
+   "preco_kz": 25000,
+   "unidade": null,
+   "imagem": "img/fix-058.jpg",
+   "nome_original": "Corda de ferramt"
+  },
+  {
+   "id": "cinta-de-carga-3-t",
+   "nome": "Cinta de carga 3 t",
+   "categoria": "altura-audicao",
+   "preco_kz": 23000,
+   "unidade": null,
+   "imagem": "img/p09-09.jpg",
+   "nome_original": "Sintas de carg 3t"
+  },
+  {
+   "id": "cinta-de-carga-2-t",
+   "nome": "Cinta de carga 2 t",
+   "categoria": "altura-audicao",
+   "preco_kz": 19200,
+   "unidade": null,
+   "imagem": "img/p09-10.jpg",
+   "nome_original": "Sintas de carg 2t"
+  },
+  {
+   "id": "cinta-de-carga-5-t",
+   "nome": "Cinta de carga 5 t",
+   "categoria": "altura-audicao",
+   "preco_kz": 52000,
+   "unidade": null,
+   "imagem": "img/p09-11.jpg",
+   "nome_original": "Sintas de carg 5t"
+  },
+  {
+   "id": "arnes-de-seguranca-andaimes",
+   "nome": "Arnês de segurança (andaimes)",
+   "categoria": "altura-audicao",
+   "preco_kz": 125000,
+   "unidade": null,
+   "imagem": "img/fix-062.jpg",
+   "nome_original": "Sintas Andam"
+  },
+  {
+   "id": "abafador-3m-para-capacete",
+   "nome": "Abafador 3M para capacete",
+   "categoria": "altura-audicao",
+   "preco_kz": 28000,
+   "unidade": null,
+   "imagem": "img/fix-063.jpg",
+   "nome_original": "Abafador 3M"
+  },
+  {
+   "id": "fita-adesiva-de-pintura",
+   "nome": "Fita adesiva de pintura",
+   "categoria": "altura-audicao",
+   "preco_kz": 9000,
+   "unidade": null,
+   "imagem": "img/p09-14.jpg",
+   "nome_original": "fita Adsiva"
+  },
+  {
+   "id": "fita-adesiva-3m",
+   "nome": "Fita adesiva 3M",
+   "categoria": "ferramentas",
+   "preco_kz": 10000,
+   "unidade": null,
+   "imagem": "img/p10-01.jpg",
+   "nome_original": "Fita Adsiva 3M"
+  },
+  {
+   "id": "fita-de-sinalizacao",
+   "nome": "Fita de sinalização",
+   "categoria": "ferramentas",
+   "preco_kz": 6000,
+   "unidade": null,
+   "imagem": "img/p10-02.jpg",
+   "nome_original": "Fita Sinalizador"
+  },
+  {
+   "id": "filtro-de-manta-blanket",
+   "nome": "Filtro de manta (blanket)",
+   "categoria": "ferramentas",
+   "preco_kz": 185000,
+   "unidade": null,
+   "imagem": "img/p10-03.jpg",
+   "nome_original": "Filtro Blanket"
+  },
+  {
+   "id": "bico-de-pistola-graco",
+   "nome": "Bico de pistola Graco",
+   "categoria": "ferramentas",
+   "preco_kz": 50900,
+   "unidade": null,
+   "imagem": "img/p10-04.jpg",
+   "nome_original": "Bico de pistola Grapo"
+  },
+  {
+   "id": "porta-bico-de-pistola-graco",
+   "nome": "Porta-bico de pistola Graco",
+   "categoria": "ferramentas",
+   "preco_kz": 45000,
+   "unidade": null,
+   "imagem": "img/p10-05.jpg",
+   "nome_original": "Cabeça de pistola Grapo"
+  },
+  {
+   "id": "escova-mbx-11-mm",
+   "nome": "Escova MBX 11 mm",
+   "categoria": "ferramentas",
+   "preco_kz": 329000,
+   "unidade": null,
+   "imagem": "img/p10-06.jpg",
+   "nome_original": "MBX 11mm"
+  },
+  {
+   "id": "escova-mbx-23-mm",
+   "nome": "Escova MBX 23 mm",
+   "categoria": "ferramentas",
+   "preco_kz": 398000,
+   "unidade": null,
+   "imagem": "img/p10-07.jpg",
+   "nome_original": "MBX 23mm"
+  },
+  {
+   "id": "martelo-de-agulhas-needle-scaler",
+   "nome": "Martelo de agulhas (needle scaler)",
+   "categoria": "ferramentas",
+   "preco_kz": 450000,
+   "unidade": null,
+   "imagem": "img/p10-08.jpg",
+   "nome_original": "Maquina NEEDLE"
+  },
+  {
+   "id": "rebarbadora-pneumatica",
+   "nome": "Rebarbadora pneumática",
+   "categoria": "ferramentas",
+   "preco_kz": 225000,
+   "unidade": null,
+   "imagem": "img/p10-09.jpg",
+   "nome_original": "Maquina Peneumat"
+  },
+  {
+   "id": "chave-de-andaime",
+   "nome": "Chave de andaime",
+   "categoria": "ferramentas",
+   "preco_kz": 50000,
+   "unidade": null,
+   "imagem": "img/p10-10.jpg",
+   "nome_original": "Chave de Andam"
+  },
+  {
+   "id": "colete-salva-vidas-de-trabalho",
+   "nome": "Colete salva-vidas de trabalho",
+   "categoria": "ferramentas",
+   "preco_kz": 90000,
+   "unidade": null,
+   "imagem": "img/p10-11.jpg",
+   "nome_original": "Colete salva-vida work"
+  },
+  {
+   "id": "colete-salva-vidas",
+   "nome": "Colete salva-vidas",
+   "categoria": "ferramentas",
+   "preco_kz": 25000,
+   "unidade": null,
+   "imagem": "img/p10-12.jpg",
+   "nome_original": "Colete salva-vida"
+  },
+  {
+   "id": "avental-de-soldador",
+   "nome": "Avental de soldador",
+   "categoria": "ferramentas",
+   "preco_kz": 38000,
+   "unidade": null,
+   "imagem": "img/p10-13.jpg",
+   "nome_original": "Avental soldador"
+  },
+  {
+   "id": "mangas-de-soldador",
+   "nome": "Mangas de soldador",
+   "categoria": "ferramentas",
+   "preco_kz": 28000,
+   "unidade": null,
+   "imagem": "img/p10-14.jpg",
+   "nome_original": "Manga soldador"
+  },
+  {
+   "id": "polainas-de-soldador",
+   "nome": "Polainas de soldador",
+   "categoria": "ferramentas",
+   "preco_kz": 28000,
+   "unidade": null,
+   "imagem": "img/p10-15.jpg",
+   "nome_original": "Bata dos pés soldador"
+  },
+  {
+   "id": "bota-cofra",
+   "nome": "Bota Cofra",
+   "categoria": "ferramentas",
+   "preco_kz": 65000,
+   "unidade": null,
+   "imagem": "img/p10-16.jpg",
+   "nome_original": "Bota Cofra"
+  }
+ ]
+}

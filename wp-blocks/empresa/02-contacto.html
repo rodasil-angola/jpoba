@@ -1,0 +1,32 @@
+<section class="rd-ct" id="contacto" aria-labelledby="rd-ct-t">
+  <style>
+    .rd-ct { color: var(--rd-sobre-conves); padding: var(--rd-espaco-xl) 0; scroll-margin-top: 76px; }
+    .rd-ct__g { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); }
+    .rd-ct h2 { margin: 0 0 20px; font-size: clamp(2.6rem, 5vw, 4.4rem); color: var(--rd-branco); }
+    .rd-ct p { color: var(--rd-sobre-conves-2); max-width: 48ch; }
+    .rd-ct__dados { margin: 0; display: grid; border-top: 2px solid var(--rd-amarelo); }
+    .rd-ct__dados > div { display: grid; grid-template-columns: 140px 1fr; gap: 16px; padding: 18px 0; border-bottom: 1px solid rgba(244,243,238,.14); }
+    .rd-ct__dados dt { font-family: var(--rd-fonte-rotulo); text-transform: uppercase; letter-spacing: .08em; font-size: .85rem; color: var(--rd-sobre-conves-2); padding-top: 3px; }
+    .rd-ct__dados dd { margin: 0; font-size: 1.15rem; font-weight: 600; color: var(--rd-branco); }
+    .rd-ct__dados a { text-decoration: none; }
+    .rd-ct__dados a:hover { color: var(--rd-amarelo); }
+    .rd-ct__acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    @media (max-width: 860px) { .rd-ct__g { grid-template-columns: 1fr; } .rd-ct__dados > div { grid-template-columns: 1fr; gap: 4px; } }
+  </style>
+  <div class="rd-caixa rd-ct__g">
+    <div data-rd-in>
+      <h2 class="rd-stencil" id="rd-ct-t">Contacto</h2>
+      <p>O WhatsApp é o caminho mais rápido. Para pedidos com muitas linhas, anexos ou dados de faturação, use o email.</p>
+      <div class="rd-ct__acoes">
+        <a class="rd-btn rd-btn--whats" href="https://wa.me/244947018275" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg>WhatsApp</a>
+        <a class="rd-btn rd-btn--linha" href="mailto:geral@jpoba.ao"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2" y="4" width="16" height="12" stroke="currentColor" stroke-width="2"/><path d="m2.5 5 7.5 6 7.5-6" stroke="currentColor" stroke-width="2"/></svg>Email</a>
+      </div>
+    </div>
+    <dl class="rd-ct__dados" data-rd-in>
+      <div><dt>Telefone</dt><dd><a href="tel:+244947018275">+244 947 018 275</a></dd></div>
+      <div><dt>Email</dt><dd><a href="mailto:geral@jpoba.ao">geral@jpoba.ao</a></dd></div>
+      <div><dt>Morada</dt><dd>Cazenga, Luanda<br>(Marcos Histórico)</dd></div>
+      <div><dt>Mapa</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Cazenga%2C%20Luanda" target="_blank" rel="noopener">Abrir no Google Maps</a></dd></div>
+    </dl>
+  </div>
+</section>

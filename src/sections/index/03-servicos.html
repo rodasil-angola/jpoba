@@ -1,0 +1,51 @@
+<section class="rd-serv" aria-labelledby="rd-serv-t">
+  <style>
+    .rd-serv { color: var(--rd-sobre-conves); padding: var(--rd-espaco-xl) 0; }
+    .rd-serv__cab { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 40px; }
+    .rd-serv h2 { margin: 0; font-size: clamp(2.6rem, 5.4vw, 4.6rem); color: var(--rd-branco); max-width: 14ch; }
+    .rd-serv__cab p { margin: 0; max-width: 46ch; color: var(--rd-sobre-conves-2); font-size: 1.08rem; }
+    .rd-serv__lista { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--rd-amarelo); }
+    .rd-serv__item { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr) 220px; gap: clamp(20px, 3vw, 48px); align-items: center; padding: 26px 0; border-bottom: 1px solid rgba(244,243,238,.14); }
+    .rd-serv__item h3 { margin: 0; font-family: var(--rd-fonte-rotulo); font-weight: 700; text-transform: uppercase; letter-spacing: .03em; font-size: clamp(1.5rem, 2.3vw, 2rem); line-height: 1.05; color: var(--rd-branco); }
+    .rd-serv__item p { margin: 0; color: var(--rd-sobre-conves-2); }
+    .rd-serv__item img { width: 220px; height: 130px; object-fit: cover; filter: saturate(.85); }
+    .rd-serv__item a { text-decoration: none; }
+    .rd-serv__item:hover h3 { color: var(--rd-amarelo); }
+    .rd-serv__pe { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 12px; }
+    @media (max-width: 860px) {
+      .rd-serv__item { grid-template-columns: 1fr; gap: 10px; }
+      .rd-serv__item img { width: 100%; height: 180px; order: -1; }
+    }
+  </style>
+  <div class="rd-caixa">
+    <div class="rd-serv__cab">
+      <h2 class="rd-stencil" id="rd-serv-t" data-rd-in>Equipas para a obra, em terra ou no mar</h2>
+      <p data-rd-in>Além do material, pomos gente qualificada no terreno: limpeza industrial, inspeção e manutenção, pintura, soldadura e construção civil.</p>
+    </div>
+    <ul class="rd-serv__lista">
+      <li class="rd-serv__item" data-rd-in>
+        <h3><a href="servicos.html#mao-de-obra">Mão de obra qualificada</a></h3>
+        <p>Riggers, banksmen, roughnecks, soldadores, andaimistas, técnicos de HSE e outras funções, para campanhas curtas ou contratos longos.</p>
+        <img src="assets/img/equipa-offshore.webp" alt="Equipa de riggers em fato laranja numa plataforma" width="1600" height="900" loading="lazy">
+      </li>
+      <li class="rd-serv__item" data-rd-in>
+        <h3><a href="servicos.html#limpeza">Limpeza industrial</a></h3>
+        <p>Limpeza de tanques, decapagem e lavagem a alta pressão em instalações petrolíferas e industriais.</p>
+        <img src="assets/img/limpeza-industrial.webp" alt="Técnico em limpeza industrial" width="1200" height="800" loading="lazy">
+      </li>
+      <li class="rd-serv__item" data-rd-in>
+        <h3><a href="servicos.html#inspecao">Inspeção e manutenção de equipamentos</a></h3>
+        <p>Inspeção, manutenção preventiva e reparação de equipamentos, com relatório de cada intervenção.</p>
+        <img src="assets/img/inspecao.webp" alt="Inspeção de equipamento industrial" width="1200" height="800" loading="lazy">
+      </li>
+      <li class="rd-serv__item" data-rd-in>
+        <h3><a href="servicos.html#construcao">Construção civil</a></h3>
+        <p>Construção e ampliação de imóveis, terraplanagem, pavimentação, drenagem, reformas e fiscalização de obra.</p>
+        <img src="assets/img/pavimentacao.webp" alt="Máquinas de pavimentação em obra" width="1200" height="800" loading="lazy">
+      </li>
+    </ul>
+    <div class="rd-serv__pe">
+      <a class="rd-btn" href="servicos.html">Todos os serviços {{ICON seta}}</a>
+    </div>
+  </div>
+</section>
