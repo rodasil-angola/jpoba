@@ -44,22 +44,22 @@
 
     /* Marcações de borda: categorias */
     .rd-conves__borda { position: relative; z-index: 2; border-top: 1px solid rgba(244,243,238,.14); background: rgba(9,16,27,.55); }
-    .rd-conves__cats { display: grid; grid-template-columns: repeat(7, 1fr); }
+    .rd-conves__cats { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
     .rd-conves__cats a { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; min-height: 118px; padding: 18px 16px 16px; text-decoration: none; border-left: 1px solid rgba(244,243,238,.14); transition: background-color .25s, color .25s; }
     .rd-conves__cats a:last-child { border-right: 1px solid rgba(244,243,238,.14); }
     .rd-conves__cats b { font-family: var(--rd-fonte-stencil); font-size: 2.4rem; line-height: .9; color: var(--rd-amarelo); }
-    .rd-conves__cats span { font-family: var(--rd-fonte-rotulo); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; font-size: .98rem; line-height: 1.15; color: var(--rd-branco); }
+    .rd-conves__cats span { font-family: var(--rd-fonte-rotulo); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; font-size: .98rem; line-height: 1.15; color: var(--rd-branco); overflow-wrap: break-word; hyphens: auto; }
     .rd-conves__cats a:hover { background: var(--rd-amarelo); }
     .rd-conves__cats a:hover b, .rd-conves__cats a:hover span { color: var(--rd-conves); }
 
     @media (max-width: 1100px) {
-      .rd-conves__cats { grid-template-columns: repeat(4, 1fr); }
+      .rd-conves__cats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
       .rd-conves__cats a { border-bottom: 1px solid rgba(244,243,238,.14); }
     }
     @media (max-width: 860px) {
       .rd-conves__palco { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-bottom: 0; }
       .rd-conves__heli { width: 118vw; justify-self: center; margin: 8px 0 -38vw; }
-      .rd-conves__cats { grid-template-columns: repeat(2, 1fr); }
+      .rd-conves__cats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .rd-conves__cats a { min-height: 92px; }
       .rd-conves__cats a:last-child { grid-column: span 2; }
     }
