@@ -4,8 +4,8 @@
     .rd-clientes__topo { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 48px; margin-bottom: clamp(28px, 4vw, 44px); }
     .rd-clientes h2 { margin: 0; font-size: clamp(2.2rem, 4vw, 3.4rem); }
     .rd-clientes__topo p { margin: 0; color: var(--rd-tinta-2); max-width: 52ch; }
-    .rd-clientes__g { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(104px, 11vw, 150px); gap: 2px; background: var(--rd-tinta); border: 2px solid var(--rd-tinta); }
-    .rd-clientes__g li { position: relative; min-width: 0; background: #fff; }
+    .rd-clientes__g { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(104px, 11vw, 150px); gap: 2px; padding: 2px; }
+    .rd-clientes__g li { position: relative; min-width: 0; background: #fff; box-shadow: 0 0 0 2px var(--rd-tinta); } /* cada célula traz as suas linhas, para a grelha entrar peça a peça */
     /* cada logo numa caixa fixa: a altura (--h) compensa o formato, para todos parecerem do mesmo peso */
     .rd-clientes__g img { position: absolute; inset: 0; margin: auto; width: 80%; height: var(--h, 40%); object-fit: contain; }
     .rd-clientes__g .rd-clientes__cta { padding: 0; background: var(--rd-conves); }

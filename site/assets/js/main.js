@@ -273,12 +273,33 @@
   });
 
   /* ---------- Entrada dos elementos ---------- */
-  var alvos = $$("[data-rd-in]");
+  // títulos pintados (fora da grelha do catálogo, que é redesenhada ao filtrar)
+  $$("main .rd-stencil").forEach(function (h) { if (/^H[12]$/.test(h.tagName) && !h.closest("[data-rd-grelha]")) h.classList.add("rd-pinta"); });
+  // grelhas cujos itens entram em cascata
+  $$(".rd-conves__cats, .rd-forn__grelha, .rd-clientes__g, .rd-marcas__logos, .rd-emp__mvv-g, .rd-emp__sect, .rd-mo__lista, .rd-ct__dados, .rd-rodape__grelha").forEach(function (g) {
+    g.setAttribute("data-rd-cascata", "");
+    Array.prototype.forEach.call(g.children, function (c, i) { c.style.setProperty("--i", Math.min(i, 12)); });
+  });
+  // fotografias que abrem como persiana
+  $$(".rd-serv__item, .rd-sv__foto, .rd-mo__foto").forEach(function (el) { el.setAttribute("data-rd-foto", ""); });
+
+  var alvos = $$("[data-rd-in], .rd-pinta, [data-rd-cascata], [data-rd-foto]");
   if ("IntersectionObserver" in window && alvos.length) {
+    // Um título com clip-path a 100% tem área visível zero e o observador nunca o daria como visível:
+    // por isso vigia-se o elemento pai e acende-se o título quando o pai entra no ecrã.
+    var mapa = new Map();
     var io = new IntersectionObserver(function (ents) {
-      ents.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } });
+      ents.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        (mapa.get(en.target) || []).forEach(function (el) { el.classList.add("is-in"); });
+        mapa.delete(en.target); io.unobserve(en.target);
+      });
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-    alvos.forEach(function (el) { io.observe(el); });
+    alvos.forEach(function (el) {
+      var vigia = el.classList.contains("rd-pinta") ? el.parentElement : el;
+      if (!mapa.has(vigia)) { mapa.set(vigia, []); io.observe(vigia); }
+      mapa.get(vigia).push(el);
+    });
   } else alvos.forEach(function (el) { el.classList.add("is-in"); });
 
   window.addEventListener("storage", function (e) { if (e.key === CHAVE) { lista = ler(CHAVE, []); atualizar(false); } });
