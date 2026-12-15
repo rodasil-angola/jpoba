@@ -37,7 +37,8 @@
   var lista = ler(CHAVE, []);
   var produtos = window.RD_PRODUTOS ? window.RD_PRODUTOS.produtos : [];
   var porId = {};
-  produtos.forEach(function (p) { porId[p.id] = p; });
+  function indexar() { porId = {}; produtos.forEach(function (p) { porId[p.id] = p; }); }
+  indexar();
 
   var total = function () { return lista.reduce(function (s, i) { return s + i.qtd; }, 0); };
   var valor = function () { return lista.reduce(function (s, i) { return s + (i.preco || 0) * i.qtd; }, 0); };
@@ -212,15 +213,19 @@
   }
 
   /* ---------- Catálogo ---------- */
-  var cat = $("[data-rd-catalogo]");
+  var cat = $("[data-rd-catalogo]"), montarCatalogo = null;
   if (cat && window.RD_PRODUTOS) {
-    var cats = window.RD_PRODUTOS.categorias;
+    var cats = [];
     var grelha = $("[data-rd-grelha]", cat), filtros = $("[data-rd-filtros]", cat), busca = $("[data-rd-busca]", cat), info = $("[data-rd-info]", cat);
     var ativa = "todas";
     var norm = function (s) { return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); };
 
+    montarCatalogo = function () {
+    cats = window.RD_PRODUTOS.categorias;
+    if (ativa !== "todas" && !cats.some(function (c) { return c.id === ativa; })) ativa = "todas";
     filtros.innerHTML = '<button type="button" data-cat="todas" aria-pressed="true"><span>Tudo</span><b>' + produtos.length + "</b></button>" +
       cats.map(function (c) { return '<button type="button" data-cat="' + c.id + '" aria-pressed="false"><span>' + esc(c.nome) + "</span><b>" + String(c.total).padStart(2, "0") + "</b></button>"; }).join("");
+    $$("button", filtros).forEach(function (x) { x.setAttribute("aria-pressed", x.getAttribute("data-cat") === ativa ? "true" : "false"); });
 
     var cartao = function (p) {
       return '<article class="rd-prod" data-rd-produto data-cat="' + p.categoria + '" data-busca="' + esc(norm(p.nome + " " + (p.nome_original || ""))) + '">' +
@@ -235,6 +240,8 @@
       return '<section class="rd-cat" id="' + c.id + '" data-cat-sec="' + c.id + '"><header class="rd-cat__cab"><h2 class="rd-stencil">' + esc(c.nome) + '</h2><span class="rd-rotulo">' + ps.length + ' artigos</span></header><div class="rd-cat__grelha">' + ps.map(cartao).join("") + "</div></section>";
     }).join("") + '<p class="rd-cat__nada" data-rd-nada hidden>Nenhum artigo encontrado. Tente outra palavra, ou peça-nos o artigo diretamente por <a href="https://wa.me/' + WHATS + '" target="_blank" rel="noopener">WhatsApp</a>: fornecemos mais do que está no catálogo.</p>';
 
+    filtrar();
+    };
     var filtrar = function () {
       var q = norm(busca.value.trim()), n = 0;
       $$(".rd-cat", grelha).forEach(function (sec) {
@@ -257,11 +264,82 @@
       var alvo = $(".rd-catalogo__lista", cat); if (alvo && alvo.getBoundingClientRect().top < 0) alvo.scrollIntoView({ behavior: calmo ? "auto" : "smooth" });
     });
     busca.addEventListener("input", filtrar);
-    var h = location.hash.slice(1);
     var params = new URLSearchParams(location.search);
     if (params.get("q")) busca.value = params.get("q");
-    if (h && cats.some(function (c) { return c.id === h; })) { var bt = $('[data-cat="' + h + '"]', filtros); bt && bt.click(); }
-    filtrar();
+    if (location.hash.length > 1) ativa = decodeURIComponent(location.hash.slice(1));
+    // No WordPress espera-se pelos produtos da loja, para nunca mostrar um preço antigo.
+    if (!window.RD_LOJA) montarCatalogo();
+    else info.textContent = "A carregar os artigos…";
+  }
+
+  /* ---------- Loja WordPress: produtos geridos no painel (WooCommerce) ---------- */
+  function cartaoInicio(p) {
+    return '<article class="rd-prod" data-rd-produto data-cat="' + esc(p.categoria) + '"><div class="rd-prod__img"><img src="' + esc(p.imagem) + '" alt="' + esc(p.nome) + '" width="480" height="480" loading="lazy" decoding="async"></div>' +
+      '<h3 class="rd-prod__nome">' + esc(p.nome) + '</h3><p class="rd-prod__preco"><b>' + kz(p.preco_kz).replace(" Kz", "") + "</b>" + (p.preco_kz != null ? " Kz" : "") + "</p>" +
+      '<div class="rd-prod__acao"><span class="rd-qtd"><button type="button" data-rd-q-d="-1" aria-label="Menos">−</button><input type="number" min="1" max="9999" value="1" inputmode="numeric" data-rd-q aria-label="Quantidade de ' + esc(p.nome) + '"><button type="button" data-rd-q-d="1" aria-label="Mais">+</button></span>' +
+      '<button type="button" class="rd-prod__add" data-rd-add="' + esc(p.id) + '"><span data-rd-rotulo>Adicionar</span></button></div></article>';
+  }
+  function cascata(g) { Array.prototype.forEach.call(g.children, function (c, i) { c.style.setProperty("--i", Math.min(i, 12)); }); }
+  function desenharInicio(d) {
+    var ds = d.destaques.map(function (id) { return porId[id]; }).filter(Boolean);
+    var g = $(".rd-forn__grelha"), o = $(".rd-orbita"), c = $(".rd-conves__cats"), n = $("[data-rd-contagem]");
+    if (g && ds.length) { g.innerHTML = ds.map(cartaoInicio).join(""); cascata(g); }
+    if (o && ds.length) o.innerHTML = ds.map(function (p, i) {
+      var a = (i / ds.length) * 2 * Math.PI - Math.PI / 2, x = (50 + 31.5 * Math.cos(a)).toFixed(2), y = (50 + 31.5 * Math.sin(a)).toFixed(2);
+      return '<div class="rd-orbita__item" style="--x:' + x + "%;--y:" + y + '%"><div><button type="button" class="rd-orbita__btn" data-rd-add="' + esc(p.id) + '" aria-label="Juntar à cotação: ' + esc(p.nome) + ", " + kz(p.preco_kz) + '"><img src="' + esc(p.imagem) + '" alt="" width="480" height="480"><span class="rd-orbita__dica">' + esc(p.nome) + " · " + kz(p.preco_kz) + "</span></button></div></div>";
+    }).join("");
+    if (c) { c.innerHTML = d.categorias.map(function (k) { return '<a href="catalogo.html#' + esc(k.id) + '"><b>' + String(k.total).padStart(2, "0") + "</b><span>" + esc(k.nome) + "</span></a>"; }).join(""); cascata(c); }
+    if (n) n.textContent = d.produtos.length + " artigos em " + d.categorias.length + " categorias.";
+  }
+  function aplicar(d, completo) {
+    var mudou = JSON.stringify(window.RD_PRODUTOS) !== JSON.stringify(d);
+    window.RD_PRODUTOS = d; produtos = d.produtos; indexar();
+    if (completo) { // a lista do cliente acompanha os preços atuais e perde artigos retirados da loja
+      lista = lista.filter(function (i) { return porId[i.id]; });
+      lista.forEach(function (i) { var p = porId[i.id]; i.nome = p.nome; i.preco = p.preco_kz; i.img = p.imagem; });
+      gravar(CHAVE, lista);
+    }
+    if (mudou) desenharInicio(d);
+    if (montarCatalogo && (mudou || !$(".rd-cat", cat))) montarCatalogo();
+    atualizar(false);
+  }
+  function texto(h) { var x = doc.createElement("textarea"); x.innerHTML = h; return x.value; }
+  function imagem(im) { // a versão mais pequena com pelo menos 480 px: fotografias de telemóvel não pesam no catálogo
+    if (!im) return window.RD_SEM_FOTO || "";
+    var c = (im.srcset || "").split(",").map(function (x) { var m = x.trim().match(/^(\S+)\s+(\d+)w$/); return m && { u: m[1], w: +m[2] }; }).filter(function (x) { return x && x.w >= 480; }).sort(function (a, b) { return a.w - b.w; });
+    return c.length ? c[0].u : im.src;
+  }
+  function lerLoja() {
+    var pedir = function (r) { return fetch(window.RD_LOJA + r).then(function (x) { if (!x.ok) throw new Error(x.status); return x.json().then(function (j) { return { j: j, pag: +x.headers.get("X-WP-TotalPages") || 1 }; }); }); };
+    var base = "products?per_page=100&orderby=menu_order&order=asc&page=";
+    var todos = pedir(base + 1).then(function (r) {
+      var resto = []; for (var i = 2; i <= r.pag; i++) resto.push(pedir(base + i));
+      return Promise.all(resto).then(function (rs) { return rs.reduce(function (a, x) { return a.concat(x.j); }, r.j); });
+    });
+    return Promise.all([todos, pedir("products?featured=true&per_page=8&orderby=menu_order&order=asc")]).then(function (r) {
+      var cs = {};
+      var ps = r[0].map(function (p) {
+        var k = p.categories[0] || { id: 1e9, slug: "outros", name: "Outros" };
+        (cs[k.slug] = cs[k.slug] || { id: k.slug, nome: texto(k.name), total: 0, n: k.slug === "outros" ? 1e9 : k.id }).total++;
+        var v = parseInt(p.prices.price, 10) / Math.pow(10, p.prices.currency_minor_unit || 0);
+        return { id: p.slug, nome: texto(p.name), categoria: k.slug, preco_kz: v > 0 ? v : null, unidade: p.tags.some(function (g) { return g.slug === "preco-por-unidade"; }) ? "unidade" : null, imagem: imagem(p.images[0]) };
+      });
+      var cl = Object.keys(cs).map(function (k) { return cs[k]; }).sort(function (a, b) { return a.n - b.n; }).map(function (c) { return { id: c.id, nome: c.nome, total: c.total }; });
+      return { categorias: cl, produtos: ps, destaques: r[1].j.map(function (p) { return p.slug; }) };
+    });
+  }
+  if (window.RD_LOJA && (cat || $(".rd-orbita"))) {
+    var CHAVE_LOJA = "jpoba-loja-v1", guardado = null;
+    try { guardado = JSON.parse(sessionStorage.getItem(CHAVE_LOJA)); } catch (e) {}
+    if (guardado) aplicar(guardado, false);
+    lerLoja().then(function (d) {
+      if (!d.produtos.length) throw new Error("loja vazia");
+      aplicar(d, true);
+      try { sessionStorage.setItem(CHAVE_LOJA, JSON.stringify(d)); } catch (e) {}
+    }).catch(function (e) { // sem resposta da loja: mostra a última cópia conhecida
+      if (window.console) console.warn("JPOBA: loja indisponível, a usar a cópia local.", e);
+      if (!guardado) aplicar(window.RD_PRODUTOS, false);
+    });
   }
 
   /* ---------- Pesquisa da página inicial ---------- */

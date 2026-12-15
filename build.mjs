@@ -62,8 +62,6 @@ function macros(html) {
 }
 
 const VERSAO = Date.now().toString(36); // evita cache antigo no navegador
-fs.rmSync(OUT, { recursive: true, force: true });
-fs.rmSync(WP, { recursive: true, force: true });
 fs.mkdirSync(path.join(OUT, "assets/css"), { recursive: true });
 fs.mkdirSync(path.join(OUT, "assets/js"), { recursive: true });
 fs.cpSync(path.join(SRC, "assets/img"), path.join(OUT, "assets/img"), { recursive: true });

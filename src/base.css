@@ -230,6 +230,7 @@ html { scrollbar-color: #3a4d66 var(--rd-conves); }
 }
 
 /* Fotografias: abrem como uma persiana, com um ligeiro recuo do zoom */
+.rd-motion [data-rd-foto] { overflow: hidden; }
 .rd-motion [data-rd-foto] img { clip-path: inset(0 0 0 100%); transform: scale(1.1); }
 .rd-motion [data-rd-foto].is-in img { clip-path: inset(0); transform: none; transition: clip-path 1.1s var(--rd-ease) .1s, transform 1.6s var(--rd-ease) .1s; }
 

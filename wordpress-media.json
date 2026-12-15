@@ -1,0 +1,426 @@
+{
+ "assets/img/clientes/dietsmann.webp": {
+  "id": 1856,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-dietsmann.webp"
+ },
+ "assets/img/clientes/bg-universo.webp": {
+  "id": 1857,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-bg-universo.webp"
+ },
+ "assets/img/armazem.webp": {
+  "id": 1855,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-armazem.webp"
+ },
+ "assets/img/clientes/hamburg-trading-house.webp": {
+  "id": 1858,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-hamburg-trading-house.webp"
+ },
+ "assets/img/clientes/interoil.webp": {
+  "id": 1859,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-interoil.webp"
+ },
+ "assets/img/clientes/oec.webp": {
+  "id": 1860,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-oec.webp"
+ },
+ "assets/img/clientes/petrowork.webp": {
+  "id": 1861,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-petrowork.webp"
+ },
+ "assets/img/clientes/schlumberger.webp": {
+  "id": 1862,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-schlumberger.webp"
+ },
+ "assets/img/clientes/shell-parceiro.webp": {
+  "id": 1863,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-shell-parceiro.webp"
+ },
+ "assets/img/clientes/stapem-offshore.webp": {
+  "id": 1864,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-stapem-offshore.webp"
+ },
+ "assets/img/equipa-offshore.webp": {
+  "id": 1866,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-equipa-offshore.webp"
+ },
+ "assets/img/epi-bancada.webp": {
+  "id": 1865,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-epi-bancada.webp"
+ },
+ "assets/img/escavadora.webp": {
+  "id": 1867,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-escavadora.webp"
+ },
+ "assets/img/fatos-descartaveis.webp": {
+  "id": 1868,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-fatos-descartaveis.webp"
+ },
+ "assets/img/estrutura-metalica.webp": {
+  "id": 1869,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-estrutura-metalica.webp"
+ },
+ "assets/img/inspecao.webp": {
+  "id": 1870,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-inspecao.webp"
+ },
+ "assets/img/logo-branco.webp": {
+  "id": 1872,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-logo-branco.webp"
+ },
+ "assets/img/limpeza-industrial.webp": {
+  "id": 1871,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-limpeza-industrial.webp"
+ },
+ "assets/img/logo-og.png": {
+  "id": 1873,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-logo-og.png"
+ },
+ "assets/img/logo.webp": {
+  "id": 1874,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-logo.webp"
+ },
+ "assets/img/marcas/mobil.webp": {
+  "id": 1875,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-mobil.webp"
+ },
+ "assets/img/marcas/shell.webp": {
+  "id": 1876,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-shell.webp"
+ },
+ "assets/img/marcas/totalenergies.webp": {
+  "id": 1877,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-totalenergies.webp"
+ },
+ "assets/img/obra-por-do-sol.webp": {
+  "id": 1878,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-obra-por-do-sol.webp"
+ },
+ "assets/img/pavimentacao.webp": {
+  "id": 1879,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-pavimentacao.webp"
+ },
+ "assets/img/planta-capacete.webp": {
+  "id": 1880,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-planta-capacete.webp"
+ },
+ "assets/produtos/abafador-3m-de-arco.webp": {
+  "id": 1881,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-abafador-3m-de-arco.webp"
+ },
+ "assets/produtos/abafador-3m-para-capacete.webp": {
+  "id": 1882,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-abafador-3m-para-capacete.webp"
+ },
+ "assets/produtos/abafador-honeywell.webp": {
+  "id": 1883,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-abafador-honeywell.webp"
+ },
+ "assets/produtos/abafador-msa.webp": {
+  "id": 1884,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-abafador-msa.webp"
+ },
+ "assets/produtos/arco-de-viseira.webp": {
+  "id": 1885,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-arco-de-viseira.webp"
+ },
+ "assets/produtos/arnes-de-seguranca-andaimes.webp": {
+  "id": 1886,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-arnes-de-seguranca-andaimes.webp"
+ },
+ "assets/produtos/avental-de-soldador.webp": {
+  "id": 1887,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-avental-de-soldador.webp"
+ },
+ "assets/produtos/bico-de-pistola-graco.webp": {
+  "id": 1888,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-bico-de-pistola-graco.webp"
+ },
+ "assets/produtos/bota-cofra.webp": {
+  "id": 1889,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-bota-cofra.webp"
+ },
+ "assets/produtos/bota-coverguard.webp": {
+  "id": 1890,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-bota-coverguard.webp"
+ },
+ "assets/produtos/bota-dunlop.webp": {
+  "id": 1891,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-bota-dunlop.webp"
+ },
+ "assets/produtos/bota-jallatte.webp": {
+  "id": 1892,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-bota-jallatte.webp"
+ },
+ "assets/produtos/bota-mts.webp": {
+  "id": 1893,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-bota-mts.webp"
+ },
+ "assets/produtos/bota-red-wing-com-atacadores.webp": {
+  "id": 1894,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-bota-red-wing-com-atacadores.webp"
+ },
+ "assets/produtos/bota-red-wing-de-calcar-cano-alto.webp": {
+  "id": 1895,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-bota-red-wing-de-calcar-cano-alto.webp"
+ },
+ "assets/produtos/bota-safety-boy.webp": {
+  "id": 1896,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-bota-safety-boy.webp"
+ },
+ "assets/produtos/capa-de-chuva.webp": {
+  "id": 1897,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-capa-de-chuva.webp"
+ },
+ "assets/produtos/capacete-de-altura.webp": {
+  "id": 1898,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-capacete-de-altura.webp"
+ },
+ "assets/produtos/capacete-jps.webp": {
+  "id": 1899,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-capacete-jps.webp"
+ },
+ "assets/produtos/capacete-msa.webp": {
+  "id": 1900,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-capacete-msa.webp"
+ },
+ "assets/produtos/chave-de-andaime.webp": {
+  "id": 1901,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-chave-de-andaime.webp"
+ },
+ "assets/produtos/cinta-de-carga-2-t.webp": {
+  "id": 1902,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-cinta-de-carga-2-t.webp"
+ },
+ "assets/produtos/cinta-de-carga-3-t.webp": {
+  "id": 1903,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-cinta-de-carga-3-t.webp"
+ },
+ "assets/produtos/cinta-de-carga-5-t.webp": {
+  "id": 1904,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-cinta-de-carga-5-t.webp"
+ },
+ "assets/produtos/colete-azul-escuro-com-refletores.webp": {
+  "id": 1905,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-colete-azul-escuro-com-refletores.webp"
+ },
+ "assets/produtos/colete-refletor.webp": {
+  "id": 1906,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-colete-refletor.webp"
+ },
+ "assets/produtos/colete-salva-vidas-de-trabalho.webp": {
+  "id": 1907,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-colete-salva-vidas-de-trabalho.webp"
+ },
+ "assets/produtos/colete-salva-vidas.webp": {
+  "id": 1908,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-colete-salva-vidas.webp"
+ },
+ "assets/produtos/corda-de-retencao-de-ferramentas.webp": {
+  "id": 1909,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-corda-de-retencao-de-ferramentas.webp"
+ },
+ "assets/produtos/escova-mbx-11-mm.webp": {
+  "id": 1910,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-escova-mbx-11-mm.webp"
+ },
+ "assets/produtos/escova-mbx-23-mm.webp": {
+  "id": 1911,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-escova-mbx-23-mm.webp"
+ },
+ "assets/produtos/fato-de-decapagem.webp": {
+  "id": 1912,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-fato-de-decapagem.webp"
+ },
+ "assets/produtos/fato-de-duas-pecas-delta-plus.webp": {
+  "id": 1913,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-fato-de-duas-pecas-delta-plus.webp"
+ },
+ "assets/produtos/fato-de-duas-pecas-red-wing-azul-escuro.webp": {
+  "id": 1914,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-fato-de-duas-pecas-red-wing-azul-escuro.webp"
+ },
+ "assets/produtos/fato-de-duas-pecas-red-wing.webp": {
+  "id": 1915,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-fato-de-duas-pecas-red-wing.webp"
+ },
+ "assets/produtos/fato-descartavel-nodanger.webp": {
+  "id": 1916,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-fato-descartavel-nodanger.webp"
+ },
+ "assets/produtos/fato-descartavel-tyvek.webp": {
+  "id": 1917,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-fato-descartavel-tyvek.webp"
+ },
+ "assets/produtos/fato-macaco-ignifugo-frc.webp": {
+  "id": 1918,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-fato-macaco-ignifugo-frc.webp"
+ },
+ "assets/produtos/fato-macaco-red-wing.webp": {
+  "id": 1919,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-fato-macaco-red-wing.webp"
+ },
+ "assets/produtos/filtro-3m.webp": {
+  "id": 1920,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-filtro-3m.webp"
+ },
+ "assets/produtos/filtro-de-manta-blanket.webp": {
+  "id": 1921,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-filtro-de-manta-blanket.webp"
+ },
+ "assets/produtos/fita-adesiva-de-pintura.webp": {
+  "id": 1923,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-fita-adesiva-de-pintura.webp"
+ },
+ "assets/produtos/fita-adesiva-3m.webp": {
+  "id": 1922,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-fita-adesiva-3m.webp"
+ },
+ "assets/produtos/fita-de-sinalizacao.webp": {
+  "id": 1924,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-fita-de-sinalizacao.webp"
+ },
+ "assets/produtos/luvas-anti-impacto-kong.webp": {
+  "id": 1925,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-luvas-anti-impacto-kong.webp"
+ },
+ "assets/produtos/luvas-anti-impacto-portwest.webp": {
+  "id": 1926,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-luvas-anti-impacto-portwest.webp"
+ },
+ "assets/produtos/luvas-de-decapagem.webp": {
+  "id": 1927,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-luvas-de-decapagem.webp"
+ },
+ "assets/produtos/luvas-de-mecanico-delta-plus.webp": {
+  "id": 1928,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-luvas-de-mecanico-delta-plus.webp"
+ },
+ "assets/produtos/luvas-de-pele-portwest.webp": {
+  "id": 1929,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-luvas-de-pele-portwest.webp"
+ },
+ "assets/produtos/luvas-de-pvc-vermelhas.webp": {
+  "id": 1930,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-luvas-de-pvc-vermelhas.webp"
+ },
+ "assets/produtos/luvas-mechanix.webp": {
+  "id": 1932,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-luvas-mechanix.webp"
+ },
+ "assets/produtos/luvas-de-soldador-cano-alto.webp": {
+  "id": 1931,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-luvas-de-soldador-cano-alto.webp"
+ },
+ "assets/produtos/luvas-nitrilicas-caixa.webp": {
+  "id": 1933,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-luvas-nitrilicas-caixa.webp"
+ },
+ "assets/produtos/luvas-nitrilicas-de-cano-longo.webp": {
+  "id": 1934,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-luvas-nitrilicas-de-cano-longo.webp"
+ },
+ "assets/produtos/mangas-de-soldador.webp": {
+  "id": 1935,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-mangas-de-soldador.webp"
+ },
+ "assets/produtos/martelo-de-agulhas-needle-scaler.webp": {
+  "id": 1936,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-martelo-de-agulhas-needle-scaler.webp"
+ },
+ "assets/produtos/mascara-de-po-3m.webp": {
+  "id": 1937,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-mascara-de-po-3m.webp"
+ },
+ "assets/produtos/mascara-de-po-nodanger.webp": {
+  "id": 1938,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-mascara-de-po-nodanger.webp"
+ },
+ "assets/produtos/mascara-facial-completa-filtro-frontal.webp": {
+  "id": 1939,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-mascara-facial-completa-filtro-frontal.webp"
+ },
+ "assets/produtos/mascara-facial-completa-sundstrom-filtros-laterais.webp": {
+  "id": 1940,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-mascara-facial-completa-sundstrom-filtros-laterais.webp"
+ },
+ "assets/produtos/mascara-respiratoria-3m-bombeiro.webp": {
+  "id": 1941,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-mascara-respiratoria-3m-bombeiro.webp"
+ },
+ "assets/produtos/meia-mascara-3m-com-filtros.webp": {
+  "id": 1943,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-meia-mascara-3m-com-filtros.webp"
+ },
+ "assets/produtos/mascara-respiratoria-drager.webp": {
+  "id": 1944,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-mascara-respiratoria-drager.webp"
+ },
+ "assets/produtos/meia-mascara-3m-serie-6000-kit.webp": {
+  "id": 1945,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-meia-mascara-3m-serie-6000-kit.webp"
+ },
+ "assets/produtos/oculos-anti-impacto.webp": {
+  "id": 1946,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-oculos-anti-impacto.webp"
+ },
+ "assets/produtos/mascara-respiratoria-3m.webp": {
+  "id": 1942,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-mascara-respiratoria-3m.webp"
+ },
+ "assets/produtos/oculos-de-protecao-ampla-visao.webp": {
+  "id": 1947,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-oculos-de-protecao-ampla-visao.webp"
+ },
+ "assets/produtos/pelicula-de-viseira-3m.webp": {
+  "id": 1949,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-pelicula-de-viseira-3m.webp"
+ },
+ "assets/produtos/oculos-de-seguranca.webp": {
+  "id": 1948,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-oculos-de-seguranca.webp"
+ },
+ "assets/produtos/pelicula-de-viseira.webp": {
+  "id": 1950,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-pelicula-de-viseira.webp"
+ },
+ "assets/produtos/porta-bico-de-pistola-graco.webp": {
+  "id": 1952,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-porta-bico-de-pistola-graco.webp"
+ },
+ "assets/produtos/polainas-de-soldador.webp": {
+  "id": 1951,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-polainas-de-soldador.webp"
+ },
+ "assets/produtos/protetor-de-calcado-cobre-sapatos.webp": {
+  "id": 1953,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-protetor-de-calcado-cobre-sapatos.webp"
+ },
+ "assets/produtos/rebarbadora-pneumatica.webp": {
+  "id": 1954,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-rebarbadora-pneumatica.webp"
+ },
+ "assets/produtos/respirador.webp": {
+  "id": 1955,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-respirador.webp"
+ },
+ "assets/produtos/respiratorio-de-pintura-3m.webp": {
+  "id": 1956,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-respiratorio-de-pintura-3m.webp"
+ },
+ "assets/produtos/suporte-de-viseira.webp": {
+  "id": 1957,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-suporte-de-viseira.webp"
+ },
+ "assets/produtos/tampoes-auditivos.webp": {
+  "id": 1958,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-tampoes-auditivos.webp"
+ },
+ "assets/produtos/viseira-com-arnes-amarela.webp": {
+  "id": 1959,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-viseira-com-arnes-amarela.webp"
+ },
+ "assets/produtos/viseira-com-arnes-azul.webp": {
+  "id": 1960,
+  "url": "https://jpoba.ao/wp-content/uploads/2026/12/jpoba-viseira-com-arnes-azul.webp"
+ }
+}
