@@ -1,5 +1,5 @@
 {
-  "gerado": "2026-12-15T12:05:26.471Z",
+  "gerado": "2026-12-15T14:29:05.886Z",
   "global": [
     "src/tokens.css",
     "src/base.css",
@@ -12,7 +12,7 @@
     {
       "pagina": "index",
       "ficheiro": "index.html",
-      "titulo": "JPOBA · EPI, materiais e equipas para obras em terra e no mar",
+      "titulo": "JPOBA · EPI, materiais e equipas para obras offshore e onshore",
       "ordem": [
         {
           "arquivo": "src/sections/index/01-conves.html",

@@ -12,6 +12,7 @@ const IDS = path.join(ROOT, "wordpress-paginas.json");
 const media = lerJson(path.join(ROOT, "wordpress-media.json"), {});
 const pages = lerJson(path.join(ROOT, "src/pages.json"));
 const dados = lerJson(path.join(ROOT, "src/produtos.json"));
+const PRECOS = lerJson(path.join(ROOT, "src/opcoes.json")).mostrar_precos;
 const destaques = lerJson(path.join(ROOT, "src/destaques.json"));
 const ler = (p) => fs.readFileSync(path.join(ROOT, p), "utf8");
 const SLUGS = { index: "inicio", catalogo: "catalogo", servicos: "servicos", empresa: "empresa" };
@@ -46,13 +47,13 @@ function blocos(p) {
   const { topo, pe } = partes(p);
   const copia = {
     categorias: dados.categorias,
-    produtos: dados.produtos.map(({ id, nome, categoria, preco_kz, unidade, imagem }) => ({ id, nome, categoria, preco_kz, unidade, imagem })),
+    produtos: dados.produtos.map(({ id, nome, categoria, preco_kz, unidade, imagem }) => ({ id, nome, categoria, preco_kz: PRECOS ? preco_kz : null, unidade, imagem })),
     destaques: dados.produtos.filter((x) => destaques.includes(x.id)).map((x) => x.id),
   };
   const global = `${FONTES}<style>${ler("src/tokens.css")}\n${ler("src/base.css")}\n${CSS_WP}</style>` +
     `<script data-no-optimize="1">(function(){var d=document.documentElement,r=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(/[?&]motion=full/.test(location.search))r=false;d.classList.add(r?'rd-calmo':'rd-motion');document.querySelectorAll('link[id^=kava-],style[id^=kava-]').forEach(function(e){e.disabled=true;e.remove();});document.body.classList.add('rd');document.body.setAttribute('data-pagina','${p.slug}');})();</script>` +
     `<a class="rd-salto" href="#conteudo">Saltar para o conteúdo</a>\n${topo}`;
-  const js = `${pe}<script data-no-optimize="1">window.RD_LOJA="${BASE}wp-json/wc/store/v1/";window.RD_SEM_FOTO="data:image/svg+xml,${SEM_FOTO}";window.RD_PRODUTOS=${JSON.stringify(copia).replace(/</g, "\\u003c")};</script>\n<script data-no-optimize="1">${ler("src/main.js")}</script>`;
+  const js = `${pe}<script data-no-optimize="1">window.RD_PRECOS=${PRECOS};window.RD_LOJA="${BASE}wp-json/wc/store/v1/";window.RD_SEM_FOTO="data:image/svg+xml,${SEM_FOTO}";window.RD_PRODUTOS=${JSON.stringify(copia).replace(/</g, "\\u003c")};</script>\n<script data-no-optimize="1">${ler("src/main.js")}</script>`;
   const dir = path.join(ROOT, "wp-blocks", p.slug);
   const seccoes = fs.readdirSync(dir).filter((f) => f.endsWith(".html")).sort().map((f) => [f.replace(".html", ""), fs.readFileSync(path.join(dir, f), "utf8")]);
   return { topo: [["Cabeçalho e estilos", global]], meio: seccoes, pe: [["Rodapé, cotação e script", js]] };

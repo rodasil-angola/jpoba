@@ -14,6 +14,7 @@ const SITE = "https://jpoba.ao";
 
 const pages = JSON.parse(fs.readFileSync(path.join(SRC, "pages.json"), "utf8"));
 const dados = JSON.parse(fs.readFileSync(path.join(SRC, "produtos.json"), "utf8"));
+const PRECOS = JSON.parse(fs.readFileSync(path.join(SRC, "opcoes.json"), "utf8")).mostrar_precos; // false: nenhum preço sai para o site
 const read = (p) => fs.readFileSync(path.join(SRC, p), "utf8");
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const kz = (n) => (n == null ? "Sob consulta" : String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, "."));
@@ -31,7 +32,7 @@ const cartao = (p) =>
   `<article class="rd-prod" data-rd-produto data-cat="${p.categoria}">` +
   `<div class="rd-prod__img"><img src="${esc(p.imagem)}" alt="${esc(p.nome)}" width="480" height="480" loading="lazy" decoding="async"></div>` +
   `<h3 class="rd-prod__nome">${esc(p.nome)}</h3>` +
-  `<p class="rd-prod__preco"><b>${kz(p.preco_kz)}</b>${p.preco_kz != null ? " Kz" : ""}</p>` +
+  (PRECOS ? `<p class="rd-prod__preco"><b>${kz(p.preco_kz)}</b>${p.preco_kz != null ? " Kz" : ""}</p>` : "") +
   `<div class="rd-prod__acao"><span class="rd-qtd"><button type="button" data-rd-q-d="-1" aria-label="Menos">−</button><input type="number" min="1" max="9999" value="1" inputmode="numeric" data-rd-q aria-label="Quantidade de ${esc(p.nome)}"><button type="button" data-rd-q-d="1" aria-label="Mais">+</button></span>` +
   `<button type="button" class="rd-prod__add" data-rd-add="${esc(p.id)}"><span data-rd-rotulo>Adicionar</span></button></div></article>`;
 
@@ -47,13 +48,14 @@ function orbita() {
     const p = porId[id]; if (!p) return "";
     const a = (i / n) * 2 * Math.PI - Math.PI / 2;
     const x = (50 + r * Math.cos(a)).toFixed(2), y = (50 + r * Math.sin(a)).toFixed(2);
-    return `<div class="rd-orbita__item" style="--x:${x}%;--y:${y}%"><div><button type="button" class="rd-orbita__btn" data-rd-add="${esc(p.id)}" aria-label="Juntar à cotação: ${esc(p.nome)}, ${kz(p.preco_kz)} Kz"><img src="${esc(p.imagem)}" alt="" width="480" height="480"${i > 3 ? ' loading="lazy"' : ""}><span class="rd-orbita__dica">${esc(p.nome)} · ${kz(p.preco_kz)} Kz</span></button></div></div>`;
+    return `<div class="rd-orbita__item" style="--x:${x}%;--y:${y}%"><div><button type="button" class="rd-orbita__btn" data-rd-add="${esc(p.id)}" aria-label="Juntar à cotação: ${esc(p.nome)}${PRECOS ? `, ${kz(p.preco_kz)} Kz` : ""}"><img src="${esc(p.imagem)}" alt="" width="480" height="480"${i > 3 ? ' loading="lazy"' : ""}><span class="rd-orbita__dica">${esc(p.nome)}${PRECOS ? ` · ${kz(p.preco_kz)} Kz` : ""}</span></button></div></div>`;
   }).join("");
 }
 const categorias = () => dados.categorias.map((c) => `<a href="catalogo.html#${c.id}"><b>${String(c.total).padStart(2, "0")}</b><span>${esc(c.nome)}</span></a>`).join("");
 
 function macros(html) {
   return html
+    .replace(/\{\{SE_PRECOS\}\}([\s\S]*?)\{\{\/SE_PRECOS\}\}/g, (_, t) => (PRECOS ? t : ""))
     .replace(/\{\{ICON (\w+)\}\}/g, (_, n) => ICONS[n] || "")
     .replace(/\{\{ORBITA\}\}/g, orbita)
     .replace(/\{\{CATEGORIAS\}\}/g, categorias)
@@ -70,8 +72,8 @@ fs.copyFileSync(path.join(SRC, "tokens.css"), path.join(OUT, "assets/css/tokens.
 fs.copyFileSync(path.join(SRC, "base.css"), path.join(OUT, "assets/css/base.css"));
 fs.copyFileSync(path.join(SRC, "main.js"), path.join(OUT, "assets/js/main.js"));
 // Dados do catálogo num ficheiro JS: funciona também aberto em file:// (sem fetch)
-const slim = { categorias: dados.categorias, produtos: dados.produtos.map(({ id, nome, categoria, preco_kz, unidade, imagem }) => ({ id, nome, categoria, preco_kz, unidade, imagem })) };
-fs.writeFileSync(path.join(OUT, "assets/js/produtos.js"), `window.RD_PRODUTOS=${JSON.stringify(slim)};\n`);
+const slim = { categorias: dados.categorias, produtos: dados.produtos.map(({ id, nome, categoria, preco_kz, unidade, imagem }) => ({ id, nome, categoria, preco_kz: PRECOS ? preco_kz : null, unidade, imagem })) };
+fs.writeFileSync(path.join(OUT, "assets/js/produtos.js"), `window.RD_PRECOS=${PRECOS};window.RD_PRODUTOS=${JSON.stringify(slim)};\n`);
 
 const head = read("partials/head.html");
 const header = macros(read("partials/header.html"));

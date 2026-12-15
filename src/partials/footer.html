@@ -3,7 +3,7 @@
     <div class="rd-rodape__grelha">
       <div>
         <a class="rd-rodape__logo" href="index.html"><img src="assets/img/logo-branco.webp" alt="JPOBA" width="560" height="294" loading="lazy"></a>
-        <p>EPI, materiais, ferramentas e equipas técnicas para obras em terra e no mar. Luanda, Angola.</p>
+        <p>EPI, materiais, ferramentas e equipas técnicas para obras offshore e onshore. Luanda, Angola.</p>
       </div>
       <div>
         <h3>Catálogo</h3>
@@ -33,7 +33,7 @@
     </div>
     <div class="rd-rodape__base">
       <span>© {{YEAR}} JPOBA – Prestação de Serviços &amp; Comércio, Lda.</span>
-      <span>Preços em Kz, sujeitos a confirmação na resposta à cotação.</span>
+      <span>Preço e prazo na resposta à cotação.</span>
     </div>
   </div>
 </footer>
@@ -50,7 +50,7 @@
     <div class="rd-gaveta__cab">
       <div>
         <h2 class="rd-stencil" id="rd-gaveta-t">A sua cotação</h2>
-        <p>Envie a lista por WhatsApp ou email. Respondemos com preço final e prazo.</p>
+        <p>Envie a lista por WhatsApp ou email. Respondemos com preço e prazo.</p>
       </div>
       <button class="rd-gaveta__fechar" type="button" data-rd-fechar aria-label="Fechar">{{ICON fechar}}</button>
     </div>
@@ -61,8 +61,8 @@
         Abra o <a href="catalogo.html">catálogo</a>, escolha os artigos e a quantidade, e carregue em “Adicionar”.
       </div>
       <div data-rd-com-itens hidden>
-        <div class="rd-total"><span>Total estimado</span><b data-rd-total>0 Kz</b></div>
-        <p class="rd-nota">Valor calculado com os preços do catálogo. O preço final depende do stock e da quantidade.</p>
+        {{SE_PRECOS}}<div class="rd-total"><span>Total estimado</span><b data-rd-total>0 Kz</b></div>
+        <p class="rd-nota">Valor calculado com os preços do catálogo. O preço final depende do stock e da quantidade.</p>{{/SE_PRECOS}}
         <div class="rd-campos">
           <div class="rd-campo"><label for="rd-nome">Nome</label><input id="rd-nome" name="nome" autocomplete="name" data-rd-dado></div>
           <div class="rd-campo"><label for="rd-empresa">Empresa</label><input id="rd-empresa" name="empresa" autocomplete="organization" data-rd-dado></div>

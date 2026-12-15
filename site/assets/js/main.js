@@ -9,6 +9,7 @@
   var doc = document;
   var $ = function (s, r) { return (r || doc).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || doc).querySelectorAll(s)); };
+  var PRECOS = !!window.RD_PRECOS; // src/opcoes.json: com false, nenhum preço aparece no site nem nas mensagens
   var calmo = doc.documentElement.classList.contains("rd-calmo");
 
   var kz = function (n) { return n == null ? "Sob consulta" : n.toLocaleString("pt-PT").replace(/ | /g, ".") + " Kz"; };
@@ -134,7 +135,7 @@
     if (!ul) return;
     ul.innerHTML = lista.map(function (i) {
       return '<li data-id="' + esc(i.id) + '"><img src="' + esc(i.img) + '" alt="" width="56" height="56" loading="lazy">' +
-        '<div><div class="rd-lista__nome">' + esc(i.nome) + '</div><div class="rd-lista__preco">' + kz(i.preco) + (i.preco != null ? " / un." : "") + "</div></div>" +
+        '<div><div class="rd-lista__nome">' + esc(i.nome) + '</div>' + (PRECOS ? '<div class="rd-lista__preco">' + kz(i.preco) + (i.preco != null ? " / un." : "") + "</div>" : "") + "</div>" +
         '<div class="rd-lista__lado"><span class="rd-qtd"><button type="button" data-d="-1" aria-label="Menos uma unidade de ' + esc(i.nome) + '">−</button>' +
         '<input type="number" min="1" max="9999" inputmode="numeric" value="' + i.qtd + '" aria-label="Quantidade de ' + esc(i.nome) + '">' +
         '<button type="button" data-d="1" aria-label="Mais uma unidade de ' + esc(i.nome) + '">+</button></span>' +
@@ -167,9 +168,10 @@
   function mensagem() {
     var l = ["Olá JPOBA, peço cotação para os seguintes artigos:", ""];
     lista.forEach(function (i) {
-      l.push("• " + i.qtd + " × " + i.nome + (i.preco != null ? " (" + kz(i.preco) + "/un.)" : ""));
+      l.push("• " + i.qtd + " × " + i.nome + (PRECOS && i.preco != null ? " (" + kz(i.preco) + "/un.)" : ""));
     });
-    l.push("", "Total estimado pelo catálogo: " + kz(valor()));
+    if (PRECOS) l.push("", "Total estimado pelo catálogo: " + kz(valor()));
+    else if (dados.nome || dados.empresa || dados.entrega || dados.obs) l.push("");
     if (dados.nome) l.push("Nome: " + dados.nome);
     if (dados.empresa) l.push("Empresa: " + dados.empresa);
     if (dados.entrega) l.push("Entrega: " + dados.entrega);
@@ -231,7 +233,7 @@
       return '<article class="rd-prod" data-rd-produto data-cat="' + p.categoria + '" data-busca="' + esc(norm(p.nome + " " + (p.nome_original || ""))) + '">' +
         '<div class="rd-prod__img"><img src="' + esc(p.imagem) + '" alt="' + esc(p.nome) + '" width="480" height="480" loading="lazy" decoding="async"></div>' +
         '<h3 class="rd-prod__nome">' + esc(p.nome) + "</h3>" +
-        '<p class="rd-prod__preco"><b>' + kz(p.preco_kz).replace(" Kz", "") + "</b>" + (p.preco_kz != null ? " Kz" + (p.unidade ? " / unidade" : "") : "") + "</p>" +
+        (PRECOS ? '<p class="rd-prod__preco"><b>' + kz(p.preco_kz).replace(" Kz", "") + "</b>" + (p.preco_kz != null ? " Kz" + (p.unidade ? " / unidade" : "") : "") + "</p>" : "") +
         '<div class="rd-prod__acao"><span class="rd-qtd"><button type="button" data-rd-q-d="-1" aria-label="Menos">−</button><input type="number" min="1" max="9999" value="1" inputmode="numeric" data-rd-q aria-label="Quantidade de ' + esc(p.nome) + '"><button type="button" data-rd-q-d="1" aria-label="Mais">+</button></span>' +
         '<button type="button" class="rd-prod__add" data-rd-add="' + esc(p.id) + '"><span data-rd-rotulo>Adicionar</span></button></div></article>';
     };
@@ -275,7 +277,7 @@
   /* ---------- Loja WordPress: produtos geridos no painel (WooCommerce) ---------- */
   function cartaoInicio(p) {
     return '<article class="rd-prod" data-rd-produto data-cat="' + esc(p.categoria) + '"><div class="rd-prod__img"><img src="' + esc(p.imagem) + '" alt="' + esc(p.nome) + '" width="480" height="480" loading="lazy" decoding="async"></div>' +
-      '<h3 class="rd-prod__nome">' + esc(p.nome) + '</h3><p class="rd-prod__preco"><b>' + kz(p.preco_kz).replace(" Kz", "") + "</b>" + (p.preco_kz != null ? " Kz" : "") + "</p>" +
+      '<h3 class="rd-prod__nome">' + esc(p.nome) + '</h3>' + (PRECOS ? '<p class="rd-prod__preco"><b>' + kz(p.preco_kz).replace(" Kz", "") + "</b>" + (p.preco_kz != null ? " Kz" : "") + "</p>" : "") +
       '<div class="rd-prod__acao"><span class="rd-qtd"><button type="button" data-rd-q-d="-1" aria-label="Menos">−</button><input type="number" min="1" max="9999" value="1" inputmode="numeric" data-rd-q aria-label="Quantidade de ' + esc(p.nome) + '"><button type="button" data-rd-q-d="1" aria-label="Mais">+</button></span>' +
       '<button type="button" class="rd-prod__add" data-rd-add="' + esc(p.id) + '"><span data-rd-rotulo>Adicionar</span></button></div></article>';
   }
@@ -286,7 +288,7 @@
     if (g && ds.length) { g.innerHTML = ds.map(cartaoInicio).join(""); cascata(g); }
     if (o && ds.length) o.innerHTML = ds.map(function (p, i) {
       var a = (i / ds.length) * 2 * Math.PI - Math.PI / 2, x = (50 + 31.5 * Math.cos(a)).toFixed(2), y = (50 + 31.5 * Math.sin(a)).toFixed(2);
-      return '<div class="rd-orbita__item" style="--x:' + x + "%;--y:" + y + '%"><div><button type="button" class="rd-orbita__btn" data-rd-add="' + esc(p.id) + '" aria-label="Juntar à cotação: ' + esc(p.nome) + ", " + kz(p.preco_kz) + '"><img src="' + esc(p.imagem) + '" alt="" width="480" height="480"><span class="rd-orbita__dica">' + esc(p.nome) + " · " + kz(p.preco_kz) + "</span></button></div></div>";
+      return '<div class="rd-orbita__item" style="--x:' + x + "%;--y:" + y + '%"><div><button type="button" class="rd-orbita__btn" data-rd-add="' + esc(p.id) + '" aria-label="Juntar à cotação: ' + esc(p.nome) + (PRECOS ? ", " + kz(p.preco_kz) : "") + '"><img src="' + esc(p.imagem) + '" alt="" width="480" height="480"><span class="rd-orbita__dica">' + esc(p.nome) + (PRECOS ? " · " + kz(p.preco_kz) : "") + "</span></button></div></div>";
     }).join("");
     if (c) { c.innerHTML = d.categorias.map(function (k) { return '<a href="catalogo.html#' + esc(k.id) + '"><b>' + String(k.total).padStart(2, "0") + "</b><span>" + esc(k.nome) + "</span></a>"; }).join(""); cascata(c); }
     if (n) n.textContent = d.produtos.length + " artigos em " + d.categorias.length + " categorias.";
@@ -322,14 +324,14 @@
         var k = p.categories[0] || { id: 1e9, slug: "outros", name: "Outros" };
         (cs[k.slug] = cs[k.slug] || { id: k.slug, nome: texto(k.name), total: 0, n: k.slug === "outros" ? 1e9 : k.id }).total++;
         var v = parseInt(p.prices.price, 10) / Math.pow(10, p.prices.currency_minor_unit || 0);
-        return { id: p.slug, nome: texto(p.name), categoria: k.slug, preco_kz: v > 0 ? v : null, unidade: p.tags.some(function (g) { return g.slug === "preco-por-unidade"; }) ? "unidade" : null, imagem: imagem(p.images[0]) };
+        return { id: p.slug, nome: texto(p.name), categoria: k.slug, preco_kz: PRECOS && v > 0 ? v : null, unidade: p.tags.some(function (g) { return g.slug === "preco-por-unidade"; }) ? "unidade" : null, imagem: imagem(p.images[0]) };
       });
       var cl = Object.keys(cs).map(function (k) { return cs[k]; }).sort(function (a, b) { return a.n - b.n; }).map(function (c) { return { id: c.id, nome: c.nome, total: c.total }; });
       return { categorias: cl, produtos: ps, destaques: r[1].j.map(function (p) { return p.slug; }) };
     });
   }
   if (window.RD_LOJA && (cat || $(".rd-orbita"))) {
-    var CHAVE_LOJA = "jpoba-loja-v1", guardado = null;
+    var CHAVE_LOJA = "jpoba-loja-v2", guardado = null;
     try { guardado = JSON.parse(sessionStorage.getItem(CHAVE_LOJA)); } catch (e) {}
     if (guardado) aplicar(guardado, false);
     lerLoja().then(function (d) {
